@@ -1,0 +1,24 @@
+{
+  "name": "pomelo",
+  "version": "1.0.0",
+  "description": "Pomelo: spoken design feedback that becomes native Figma comments",
+  "main": "code.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "watch": "npm run build -- --watch",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "helper": "node helper/server.cjs"
+  },
+  "author": "",
+  "license": "",
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@figma/eslint-plugin-figma-plugins": "*",
+    "@figma/plugin-typings": "*",
+    "eslint": "^9.39.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
+  }
+}

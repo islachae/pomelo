@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAAAIADnAAAAFgAAAIlQTkcNChoKAAAADUlIRFIAAAAQAAAAEAgGAAAAH/P/YQAAAK5JREFUeF6Nk7ERgzAMRY2PaVLGBR2zZARGyQiZJV0KU7IO3Oci38dIsl+FD//vL9kaArFsYee1xfsRBvk34qNH+H09i9+yredBMDoNPFgI5s962T72nK4JJXlsJbDEgmsg8esyGLMHEOVfLnvTlG71AzVBLQYw05LcDDSxoJlcDDyxZWI2ETUz9bp5C9xA6YFG1zvwiDwYeKZWVIGvU52Flkk9C2Us5W27ef9w6gPKkEdhDh44DAAAAABJRU5ErkJggg=="><title>Pomelo · Microphone</title>
+<style>
+:root{--ink:#252938;--muted:#747987;--line:#e5e7ed;--blue:#405bd8}*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 16px;color:var(--ink);font-weight:550}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#f0f2f8}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}header{max-width:960px;margin:auto;padding:28px 32px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-size:26px;font-weight:650;letter-spacing:-1px}.brand svg{width:28px;height:32px;color:var(--blue)}.header-right{display:flex;gap:16px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:10px;color:var(--muted);font-weight:650}.gear{font-size:23px;padding:3px 9px;border:0;background:transparent}main{max-width:640px;margin:34px auto 60px;padding:0 24px}h1{font-size:38px;letter-spacing:-1.6px;line-height:1.15;font-weight:600;margin:12px 0 16px}.intro{color:var(--muted);font-size:15px;margin-bottom:28px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 4px 18px #202c4503}.row{display:flex;justify-content:space-between;align-items:center;gap:16px}.pill{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#a1a6b1}.pill.live{color:#27805a}.pill.live:before{background:currentColor;animation:pulse 1.2s infinite}.pill.error{color:#a45430}.pill.error:before{background:currentColor}@keyframes pulse{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.pill.live:before{animation:none}}select{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 10px;color:var(--ink)}.consent{display:flex;gap:10px;font-size:12px;color:var(--muted);margin:24px 0 18px;align-items:flex-start}.consent input{margin-top:4px;accent-color:var(--blue);flex:none}.controls{display:flex;gap:10px}.controls button{flex:1;padding:13px}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover:not(:disabled){background:#344cc1}#status{font:12px/1.6 inherit;color:var(--muted);white-space:pre-wrap;margin:16px 0 0;overflow-wrap:anywhere}.transcript-section{margin-top:32px}textarea{width:100%;resize:vertical;border:0;background:transparent;min-height:180px;color:var(--ink);font-size:22px;line-height:1.5;letter-spacing:-.4px;padding:16px 0}textarea::placeholder{color:#a3a8b1}.footnote{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}.settings{background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:26px}.settings>summary{padding:18px 22px;font-weight:600;cursor:pointer}.settings:not([open]){display:none}.settings-body{padding:0 22px 22px}.settings h2{font-size:15px;margin:20px 0 8px}.settings p,.settings label{font-size:12px;color:var(--muted)}.settings input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:7px 0 10px}#pair{font-family:ui-monospace,monospace;font-size:11px}.settings pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted)}.settings button{font-size:12px;padding:8px 12px}.link-button{border:0;background:transparent;color:var(--blue);padding:0;font-size:12px}.setup-note{margin:16px 0 0}.privacy{margin-top:24px;font-size:11px;color:var(--muted)}.privacy summary{cursor:pointer}.privacy p{line-height:1.7}footer{text-align:center;font-size:10px;color:#9499a4;padding:0 24px 24px}@media(max-width:520px){header{padding:20px 24px}main{margin-top:20px}h1{font-size:32px}.card{padding:22px}.header-right .eyebrow{display:none}}
+/* Pomelo / shared identity tokens. Lime is a fill/accent, never small text on white. */
+:root{--pomelo-lime:#70D600;--pomelo-ink:#323632;--pomelo-paper:#FAFAF8;--pomelo-white:#FFFFFF;--pomelo-line:#E4E8E0;--pomelo-muted:#626B60;--pomelo-link:#3C7010;--pomelo-wash:#F1F8E9;--pomelo-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--pomelo-mono:ui-monospace,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--pomelo-ink:#E8ECE4;--pomelo-paper:#20251F;--pomelo-white:#272D25;--pomelo-line:#434B3F;--pomelo-muted:#B4BEAE;--pomelo-link:#A0E85B;--pomelo-wash:#303D25}}
+
+:root{--ink:var(--pomelo-ink);--muted:var(--pomelo-muted);--line:var(--pomelo-line);--blue:var(--pomelo-link);--soft:var(--pomelo-wash);--bg:var(--pomelo-paper);--panel:var(--pomelo-white);--radius:8px}
+body{background:var(--pomelo-paper);color:var(--pomelo-ink);font-family:var(--pomelo-font)}button,input,textarea,select{border-radius:5px}button{font-weight:500}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--pomelo-link);outline-offset:3px}.primary{background:var(--pomelo-lime);border-color:var(--pomelo-lime);color:#20300E;border-radius:5px}.primary:hover:not(:disabled){background:#80E118;filter:none}.card{border-radius:8px;background:var(--pomelo-white);box-shadow:none;border-color:var(--pomelo-line)}.eyebrow{font-family:var(--pomelo-mono);font-weight:400;font-size:10px;letter-spacing:1px}.pixel-icon{width:18px;height:18px;display:inline-block;vertical-align:middle}.brand{font-weight:400;letter-spacing:-.6px}.brand svg{width:32px;height:40px;color:var(--pomelo-ink)}.brand h1{font-weight:400;letter-spacing:-.8px;font-size:27px}.mark{width:32px;height:40px;color:var(--pomelo-ink)}.settings{border-radius:8px;background:var(--pomelo-white)}.settings>summary{font-weight:500}.badge,.pill{font-family:var(--pomelo-mono);font-weight:400}.badge.listening{background:var(--pomelo-wash);color:var(--pomelo-link)}.badge.listening:before,.pill.live:before{border-radius:0;background:var(--pomelo-lime)}.pill.live{color:var(--pomelo-link)}.intro h2,h1,.review-heading{font-weight:400;letter-spacing:-.7px}#spoken-text{font-weight:400;font-size:21px;line-height:1.55;letter-spacing:-.3px}.target-note{background:var(--pomelo-wash);border-radius:5px}.review-check input,.consent input{accent-color:var(--pomelo-link)}footer{font-family:var(--pomelo-mono);opacity:1;color:var(--pomelo-muted)}.icon-button,.gear{color:var(--pomelo-ink);display:grid;place-items:center;min-width:32px;min-height:32px}.hint{line-height:1.65}input,select,textarea{background:var(--pomelo-paper);color:var(--pomelo-ink)}#status{font-family:var(--pomelo-mono);font-size:11px;line-height:1.6}button:hover:not(:disabled){filter:none}button:not(.primary):hover:not(:disabled){background:var(--pomelo-wash)}
+header{max-width:920px}.brand{font-size:28px}main{margin-top:26px}h1{font-size:36px;line-height:1.2}.intro{font-size:14px}.gear{background:transparent}.card{padding:25px}textarea::placeholder{color:var(--pomelo-muted)}.pill:before{border-radius:0}.settings button{font-weight:400}.icon-button .pixel-icon,.gear .pixel-icon{width:24px;height:24px}.layer-icon .pixel-icon{width:24px;height:24px}</style></head><body>
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g stroke="currentColor" stroke-width="1"><path d="M14 16h3v2h2v2h2v2h2v3h2v8h-2v3h-3v2H9v-2H6v-3H4v-8h2v-3h2v-2h2v-2h4z"/><path d="M15 16v-5"/></g><g stroke="var(--pomelo-lime,#70D600)" stroke-width="1"><path d="M15 11V7h2V5h2V3h8v4h-2v2h-5v2z"/><path d="M26 19h2v-2h2M27 24h4M26 28h2v2h2"/></g><path d="M11 27h2v2h-2zM18 27h2v2h-2z" fill="currentColor"/></svg><span>pomelo</span></div><div class="header-right"><span class="eyebrow">Microphone companion</span><button id="settings-toggle" class="gear" aria-label="Connection settings" title="Connection settings"><svg xmlns="http://www.w3.org/2000/svg" class="pixel-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 2h6v4h3V4h3v3h3v3h-2v3h4v6h-4v3h2v3h-3v3h-3v-2h-3v4h-6v-4h-3v2H7v-3H4v-3h2v-3H2v-6h4v-3H4V7h3V4h3v2h3z M13 11h6v2h2v6h-2v2h-6v-2h-2v-6h2z"/></svg></button></div></header>
+<main>
+<details class="settings" id="settings"><summary>Connection &amp; AI settings</summary><div class="settings-body">
+<h2>01 · Connect to Figma</h2><p>Copy this pairing code into Pomelo → ⚙ → Helper pairing code.</p><input id="pair" type="password" readonly aria-label="Helper pairing code"><button id="copy-pair">Copy pairing code</button><p id="copy-status" role="status"></p>
+<h2>02 · Optional AI wording</h2><p>Add an OpenAI API key to request wording suggestions from Pomelo in Figma. This is separate from your Figma token.</p><label>OpenAI API key<input id="openai-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"></label><button id="set-openai-key" disabled>Save for this session</button> <button id="clear-openai-key" disabled>Clear key</button><pre id="openai-status" role="status">Checking key status…</pre><p>Kept in server memory only. Cleared on restart or session expiry. Saving a key makes no paid request; requesting an AI suggestion sends your transcript text to OpenAI and may incur API charges.</p>
+</div></details>
+<div class="eyebrow">A thought, in the right place</div><h1>Small thoughts.<br>Room to grow.</h1><p class="intro">Select a layer in Figma, then say what you notice.<br>Review and post your feedback in the Pomelo plugin.</p>
+<section class="card" aria-label="Microphone controls"><div class="row"><span id="mic-state" class="pill" role="status">Microphone off</span><label><span class="eyebrow">Language </span><select id="language" aria-label="Recognition language"><option value="en-US">English</option><option value="ko-KR">한국어</option></select></label></div>
+<label class="consent"><input type="checkbox" id="consent"><span>Everyone speaking agrees to microphone capture, including when started from the paired Figma plugin. Browser speech recognition may send audio to its provider.</span></label><div class="controls"><button id="start" class="primary" disabled>Start microphone</button><button id="stop" disabled>Stop</button></div><pre id="status" role="status">Loading session…</pre></section>
+<p class="setup-note"><button id="setup-shortcut" class="link-button">First time? Connect Pomelo to Figma →</button></p>
+<section class="transcript-section" aria-label="Live transcript"><div class="eyebrow">Your words</div><textarea id="transcript" rows="5" readonly aria-label="Live transcript" placeholder="Your spoken feedback appears here."></textarea><p class="footnote">Keep this tab open while you work in Figma. Finished phrases are sent to the paired plugin for review.</p></section>
+<details class="privacy"><summary>Privacy &amp; capture details</summary><p>No audio files are saved by Pomelo. Transcripts stay in this helper’s memory until it exits. Browser speech recognition may use a remote provider. Timing is estimated from speech events; switching layers while speaking requires target review. Nothing is posted to Figma automatically.</p></details>
+</main><footer>Pomelo · Browser companion · pomelo-08</footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+let config, active, run = 0, counter = 0;
+el('settings-toggle').onclick = () => { el('settings').open = !el('settings').open; };
+el('setup-shortcut').onclick = () => { el('settings').open = true; };
+el('copy-pair').onclick = async () => {
+  try { await navigator.clipboard.writeText(el('pair').value); el('copy-status').textContent = 'Copied. Paste into Pomelo’s connection settings in Figma.'; }
+  catch { el('pair').focus(); el('pair').select(); el('copy-status').textContent = 'Press Cmd+C (or Ctrl+C) to copy the selected code.'; }
+};
+const controlPageOpenedAt = Date.now();
+let controlSeen = 0;
+let startSeen = 0;
+let captureStartedAt = 0;
+let controlClosed = false;
+async function pollControls() {
+  if (controlClosed) return;
+  try {
+    if (config) {
+      const response = await fetch('/control',{headers:{Authorization:'Bearer '+config.token},signal:AbortSignal.timeout(4000)});
+      if (!response.ok) throw Error('Control channel unavailable');
+      const control = await response.json();
+      if (!Number.isSafeInteger(control.stopSequence) || !Number.isSafeInteger(control.stopRequestedAt)) throw Error('Invalid control message');
+      if (Number.isSafeInteger(control.startSequence) && control.startSequence > startSeen) {
+        startSeen = control.startSequence;
+        if (control.startClientId === clientId && control.startRequestedAt >= controlPageOpenedAt && control.startRequestedAt > control.stopRequestedAt && Date.now()-control.startRequestedAt < 5000 && !['starting','listening'].includes(captureMode)) {
+          void startCapture();
+        }
+      }
+      if (control.stopSequence > controlSeen) {
+        controlSeen = control.stopSequence;
+        if (control.stopRequestedAt >= Math.max(controlPageOpenedAt,captureStartedAt) && ['starting','listening'].includes(captureMode)) {
+          stop(); log('Stopped from Pomelo. Press Start here to resume.');
+        }
+      }
+    }
+  } catch { /* Plugin timeout reports unconfirmed stop; no fake acknowledgement. */ }
+  if (!controlClosed) setTimeout(pollControls,400);
+}
+void pollControls();
+window.addEventListener('pagehide',()=>{controlClosed=true;});
+const clientId = crypto.randomUUID();
+let captureSequence = 0, captureTimer, captureMode = 'stopped';
+function reportCapture(state) {
+  captureMode = state;
+  el('mic-state').className = 'pill' + (state === 'listening' ? ' live' : state === 'error' ? ' error' : '');
+  el('mic-state').textContent = ({listening:'Listening',starting:'Starting microphone…',stopped:'Microphone off',error:'Check microphone'})[state] || 'Check microphone';
+  clearInterval(captureTimer);
+  const report = () => {
+    if (!config) return;
+    void fetch('/capture', {method:'POST', headers:{Authorization:'Bearer ' + config.token,'Content-Type':'application/json'}, body:JSON.stringify({clientId,sequence:++captureSequence,state:captureMode}), signal:AbortSignal.timeout(4000), keepalive:true}).then(r => {
+      if (!r.ok && active) { stop('error'); log('Microphone status could not reach Pomelo. Reconnect the helper.'); }
+    }).catch(() => { if (active) { stop('error'); log('Connection lost. Capture stopped.'); } });
+  };
+  report();
+  if (state === 'starting' || state === 'listening') captureTimer = setInterval(report,2000);
+}
+const log = text => { el('status').textContent = text; };
+fetch('/pair').then(async r => { if (!r.ok) throw Error('Pairing failed: ' + r.status); config = await r.json(); el('pair').value = config.token; el('start').disabled = false; el('set-openai-key').disabled = false; el('clear-openai-key').disabled = false; void refreshKeyStatus(); reportCapture('stopped'); log('Ready. Microphone is off.'); }).catch(e => log(e.message));
+async function refreshKeyStatus() {
+  try {
+    const response = await fetch('/ai-status', { headers: { Authorization: 'Bearer ' + config.token } });
+    if (!response.ok) throw Error('Key status HTTP ' + response.status);
+    const status = await response.json();
+    el('openai-status').textContent = status.configured
+      ? 'Key saved for this session. Provider validity is checked when you request a suggestion.'
+      : 'No OpenAI key added. You can still capture and review feedback.';
+  } catch (error) { el('openai-status').textContent = error.message; }
+}
+async function updateKey(clear) {
+  if (!config) return;
+  el('set-openai-key').disabled = true; el('clear-openai-key').disabled = true;
+  try {
+    const response = await fetch('/ai-key', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + config.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(clear ? { clear: true } : { key: el('openai-key').value.trim() }),
+      credentials: 'omit', redirect: 'error',
+    });
+    if (!response.ok) {
+      const result = await response.json();
+      throw Error(result.error || ('Key setup HTTP ' + response.status));
+    }
+    await refreshKeyStatus();
+  } catch (error) { el('openai-status').textContent = error.message; }
+  finally { el('openai-key').value = ''; el('set-openai-key').disabled = false; el('clear-openai-key').disabled = false; }
+}
+el('set-openai-key').onclick = () => updateKey(false);
+el('clear-openai-key').onclick = () => updateKey(true);
+function stop(state = 'stopped') { reportCapture(state); run++; if (active) active.abort(); active = null; el('start').disabled = !config; el('stop').disabled = true; }
+async function startCapture() {
+  if (['starting','listening'].includes(captureMode)) return;
+  if (!el('consent').checked) { reportCapture('error'); return log('Confirm consent here before starting from Figma.'); }
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !Recognition) return log('Required browser APIs unavailable. Open http://localhost:4318 in a browser supporting SpeechRecognition.');
+  const thisRun = ++run;
+  el('start').disabled = true; el('stop').disabled = false;
+  try {
+    captureStartedAt = Date.now();
+    reportCapture('starting');
+    log('Requesting microphone access…');
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach(track => track.stop());
+    if (thisRun !== run) return;
+    const rec = new Recognition(); active = rec;
+    rec.lang = el('language').value; rec.continuous = true; rec.interimResults = true;
+    let startedAt = null;
+    rec.onspeechstart = () => { if (startedAt === null) startedAt = Date.now(); };
+    rec.onaudiostart = () => { if (thisRun === run) { reportCapture('listening'); log('Listening. Select a layer in Figma, then speak a short critique.'); } };
+    rec.onaudioend = () => { if (thisRun === run) reportCapture('stopped'); };
+    rec.onresult = async event => {
+      if (thisRun !== run) return;
+      el('transcript').value = Array.from(event.results, r => r[0].transcript).join(' ');
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (startedAt === null) startedAt = Date.now();
+        if (!result.isFinal) continue;
+        const endedAt = Date.now();
+        const segment = { sessionId: config.sessionId, id: clientId + '-' + (++counter), text: result[0].transcript, startedAt, endedAt };
+        startedAt = null;
+        try {
+          const r = await fetch('/segments', { method: 'POST', headers: { Authorization: 'Bearer ' + config.token, 'Content-Type': 'application/json' }, body: JSON.stringify(segment) });
+          if (!r.ok) throw Error('Transcript delivery failed: ' + r.status + ' ' + await r.text());
+          if (thisRun === run) log('Transcript delivered to local bridge. Review it in Pomelo.');
+        } catch (e) { if (thisRun === run) { stop('error'); log(e.message + ' Capture stopped. Transcript remains visible here.'); } }
+      }
+    };
+    rec.onerror = e => { if (thisRun === run) { stop('error'); log('SpeechRecognition: ' + e.error + ' ' + (e.message || '')); } };
+    rec.onend = () => { if (thisRun === run) { stop(); log('Recognition ended. Press Start to resume.'); } };
+    rec.start();
+  } catch (e) { if (thisRun === run) { stop('error'); log(e.name + ': ' + e.message); } }
+};
+el('start').onclick = startCapture;
+el('stop').onclick = () => { stop(); log('Stopped.'); };
+window.addEventListener('pagehide', () => stop());
+</script></html>

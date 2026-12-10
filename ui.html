@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAAAIADnAAAAFgAAAIlQTkcNChoKAAAADUlIRFIAAAAQAAAAEAgGAAAAH/P/YQAAAK5JREFUeF6Nk7ERgzAMRY2PaVLGBR2zZARGyQiZJV0KU7IO3Oci38dIsl+FD//vL9kaArFsYee1xfsRBvk34qNH+H09i9+yredBMDoNPFgI5s962T72nK4JJXlsJbDEgmsg8esyGLMHEOVfLnvTlG71AzVBLQYw05LcDDSxoJlcDDyxZWI2ETUz9bp5C9xA6YFG1zvwiDwYeKZWVIGvU52Flkk9C2Us5W27ef9w6gPKkEdhDh44DAAAAABJRU5ErkJggg=="><title>Pomelo · contextual feedback</title><style>
+:root{color-scheme:light dark;--bg:var(--figma-color-bg,#f7f8fa);--panel:var(--figma-color-bg-secondary,#fff);--ink:var(--figma-color-text,#17212f);--muted:var(--figma-color-text-secondary,#647080);--line:var(--figma-color-border,#dfe4eb);--blue:#3159dc;--soft:#edf2ff;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,summary{font:inherit}button,summary{cursor:pointer}button:disabled{cursor:default;opacity:.42}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #6b8aff;outline-offset:3px}header{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:10px;align-items:center}.mark{width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center}.mark:after{content:"";width:8px;height:8px;background:var(--blue);border-radius:50%}h1{font-size:23px;line-height:1;margin:0;letter-spacing:-.8px}header p{margin:5px 0 0;font-size:11px;color:var(--muted)}.badge{font-size:10px;font-weight:600;padding:5px 9px;border:1px solid var(--line);border-radius:99px;white-space:nowrap;color:var(--muted)}main{padding:16px 20px 20px;display:grid;gap:14px}.card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--panel)}.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.section-title{display:flex;align-items:center;gap:9px;margin-bottom:12px}.step{display:grid;place-items:center;border:1px solid var(--line);width:23px;height:23px;border-radius:50%;font-size:10px;color:var(--muted);flex:none}h2{font-size:14px;letter-spacing:-.2px;margin:0}p{margin:8px 0}.hint{color:var(--muted);font-size:11px}.layer{margin-top:10px;padding:11px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;display:flex;gap:10px;align-items:center}.layer-icon{color:var(--blue);font-size:21px}#selected-name{font-weight:650;font-size:13px;overflow-wrap:anywhere}#selected-detail{font-size:10px;color:var(--muted)}#spoken-text{font-size:16px;line-height:1.55;letter-spacing:-.15px;margin:16px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}#segment-target{font-size:11px;color:var(--muted);margin-bottom:12px}.button-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}button{border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:7px 10px;font-weight:550}button:hover:not(:disabled){filter:brightness(.95)}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.quiet{background:transparent;color:var(--muted);font-size:11px;padding:5px 8px}.nav{display:flex;gap:5px}.nav button{padding:3px 7px;font-size:11px}label{display:block;font-size:11px;color:var(--muted);font-weight:550}input,textarea{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 10px;margin-top:6px;font-weight:400;font-size:12px}textarea{resize:vertical;line-height:1.55;min-height:90px}textarea[readonly]{color:var(--muted)}.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.review-check{display:flex;align-items:flex-start;gap:8px;line-height:1.5;font-weight:400;color:var(--ink);margin:14px 0}.review-check input{width:15px;height:15px;flex:none;margin:2px 0 0;accent-color:var(--blue)}.status{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 inherit;color:var(--muted);margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.5 ui-monospace,monospace;max-height:160px;overflow:auto;background:var(--bg);padding:9px;border-radius:6px}.target-note{border-left:2px solid var(--blue);padding:7px 10px;background:var(--bg);font-size:11px;line-height:1.6;margin:10px 0}#review-target-name{font-weight:650}.settings{border:1px solid var(--line);border-radius:9px;background:var(--panel)}summary{padding:12px 14px;font-weight:600;font-size:12px}summary::marker{color:var(--muted)}.details-body{padding:0 14px 14px}.details-body label{margin:10px 0}.group-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 5px}.ai-section{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0}.ai-section summary{padding:12px 0}.ai-section .details-body{padding:0 0 12px}#ai-status{font:11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-height:none;background:transparent;padding:0}#wording-status{font:10px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:transparent;padding:0;margin:8px 0;color:var(--muted)}#post{width:100%;padding:11px;font-size:12px}#publish-result{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}footer{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:0 22px 18px}.diagnostics summary{color:var(--muted);font-size:11px;padding:8px 0}.diagnostics .details-body{padding:0}.empty{color:var(--muted)}[hidden]{display:none!important}@media(max-width:380px){header{padding:16px}main{padding:12px}.review-grid{grid-template-columns:1fr}.badge{font-size:9px}}
+
+/* Pomelo / quiet utility. One active task, one primary action. */
+:root{--blue:#405bd8;--radius:16px}body{font-size:13px}header{padding:20px 22px;border:0;background:var(--panel)}header p{display:none}h1{font-size:24px;letter-spacing:-1px}.mark{width:28px;height:32px;border:0;border-radius:0;color:var(--blue)}.mark:after{display:none}.mark svg{width:100%;height:100%}.header-actions{display:flex;align-items:center;gap:10px}.icon-button{font-size:22px;line-height:1;padding:6px;border:0;background:transparent;color:var(--muted)}.badge{border:0;background:var(--bg);font-size:10px;display:flex;align-items:center;gap:6px}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#9299a5}.badge.listening{color:#24815c;background:#eaf7ef}.badge.listening:before{background:#24815c;animation:breathe 1.2s ease-in-out infinite}.badge.error{color:#aa5429}.badge.error:before{background:currentColor}@keyframes breathe{50%{opacity:.35;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){.badge.listening:before{animation:none}}
+main{padding:22px;gap:18px}.intro h2{font-size:27px;line-height:1.18;letter-spacing:-1px;font-weight:600;margin:12px 0 9px;max-width:320px}.intro .hint{font-size:12px;line-height:1.65;max-width:330px}.intro .quiet{padding-left:0;color:var(--blue)}.card{padding:20px;border-color:var(--line);box-shadow:0 2px 5px #00000003}.layer{border:0;padding:10px 0;background:transparent;margin:0}.layer-icon{width:30px;font-size:26px}#selected-name{font-size:15px}#selected-detail{font-size:11px}.divider{height:1px;background:var(--line);margin:14px 0 20px}.eyebrow{font-size:9px;letter-spacing:1.4px}#spoken-text{font-size:22px;line-height:1.4;letter-spacing:-.55px;margin:22px 0 16px;min-height:76px}.hint,#segment-target{font-size:12px;line-height:1.6}.button-row>.primary{width:100%;padding:12px}.primary{border-radius:9px}button{padding:9px 12px}.nav button{border:0;background:transparent;font-size:17px}.review-heading{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:22px 0}.review-grid{grid-template-columns:1fr;gap:16px}#original-transcript{min-height:60px;border:0;border-left:2px solid var(--line);border-radius:0;background:transparent;padding:4px 10px;font-size:13px}#comment{font-size:16px;min-height:112px}.target-note{border:1px solid var(--line);border-radius:9px;padding:12px}#review-target-name{font-size:15px}.settings{display:none}.settings[open]{display:block}.settings>summary{list-style:none;padding:18px;font-size:17px}.settings .details-body{padding:0 18px 18px}.review-check{font-size:12px}footer{font-size:9px;opacity:.75}
+/* Pomelo / shared identity tokens. Lime is a fill/accent, never small text on white. */
+:root{--pomelo-lime:#70D600;--pomelo-ink:#323632;--pomelo-paper:#FAFAF8;--pomelo-white:#FFFFFF;--pomelo-line:#E4E8E0;--pomelo-muted:#626B60;--pomelo-link:#3C7010;--pomelo-wash:#F1F8E9;--pomelo-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--pomelo-mono:ui-monospace,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--pomelo-ink:#E8ECE4;--pomelo-paper:#20251F;--pomelo-white:#272D25;--pomelo-line:#434B3F;--pomelo-muted:#B4BEAE;--pomelo-link:#A0E85B;--pomelo-wash:#303D25}}
+
+:root{--ink:var(--pomelo-ink);--muted:var(--pomelo-muted);--line:var(--pomelo-line);--blue:var(--pomelo-link);--soft:var(--pomelo-wash);--bg:var(--pomelo-paper);--panel:var(--pomelo-white);--radius:8px}
+body{background:var(--pomelo-paper);color:var(--pomelo-ink);font-family:var(--pomelo-font)}button,input,textarea,select{border-radius:5px}button{font-weight:500}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--pomelo-link);outline-offset:3px}.primary{background:var(--pomelo-lime);border-color:var(--pomelo-lime);color:#20300E;border-radius:5px}.primary:hover:not(:disabled){background:#80E118;filter:none}.card{border-radius:8px;background:var(--pomelo-white);box-shadow:none;border-color:var(--pomelo-line)}.eyebrow{font-family:var(--pomelo-mono);font-weight:400;font-size:10px;letter-spacing:1px}.pixel-icon{width:18px;height:18px;display:inline-block;vertical-align:middle}.brand{font-weight:400;letter-spacing:-.6px}.brand svg{width:32px;height:40px;color:var(--pomelo-ink)}.brand h1{font-weight:400;letter-spacing:-.8px;font-size:27px}.mark{width:32px;height:40px;color:var(--pomelo-ink)}.settings{border-radius:8px;background:var(--pomelo-white)}.settings>summary{font-weight:500}.badge,.pill{font-family:var(--pomelo-mono);font-weight:400}.badge.listening{background:var(--pomelo-wash);color:var(--pomelo-link)}.badge.listening:before,.pill.live:before{border-radius:0;background:var(--pomelo-lime)}.pill.live{color:var(--pomelo-link)}.intro h2,h1,.review-heading{font-weight:400;letter-spacing:-.7px}#spoken-text{font-weight:400;font-size:21px;line-height:1.55;letter-spacing:-.3px}.target-note{background:var(--pomelo-wash);border-radius:5px}.review-check input,.consent input{accent-color:var(--pomelo-link)}footer{font-family:var(--pomelo-mono);opacity:1;color:var(--pomelo-muted)}.icon-button,.gear{color:var(--pomelo-ink);display:grid;place-items:center;min-width:32px;min-height:32px}.hint{line-height:1.65}input,select,textarea{background:var(--pomelo-paper);color:var(--pomelo-ink)}#status{font-family:var(--pomelo-mono);font-size:11px;line-height:1.6}button:hover:not(:disabled){filter:none}button:not(.primary):hover:not(:disabled){background:var(--pomelo-wash)}
+.icon-button .pixel-icon,.gear .pixel-icon{width:24px;height:24px}.layer-icon .pixel-icon{width:24px;height:24px}
+#compact-view{width:80px;height:190px;padding:12px 0;background:var(--pomelo-white);display:flex;align-items:center;flex-direction:column;gap:10px}#compact-view button{padding:0;display:flex;align-items:center;justify-content:center;width:40px;min-height:40px;background:transparent}#compact-wave{height:30px;width:42px;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--pomelo-muted)}.compact-wave b{width:4px;height:3px;background:currentColor}.compact-wave.live,#compact-wave.live{color:var(--pomelo-lime)}.compact-wave.live b:nth-child(1){height:12px}.compact-wave.live b:nth-child(2){height:26px}.compact-wave.live b:nth-child(3){height:18px}.compact-wave.live b:nth-child(4){height:29px}.compact-wave.live b:nth-child(5){height:10px}.compact-wave.live b{animation:compact-listening 1.2s steps(3) infinite}.compact-wave.live b:nth-child(2n){animation-delay:.3s}@keyframes compact-listening{50%{opacity:.6}}.stop-square{width:12px;height:12px;background:currentColor}.compact-divider{width:32px;height:1px;background:var(--pomelo-line)}#compact-review{position:relative;border:0;flex-direction:column;gap:3px;font-size:12px}#compact-review svg{width:24px;height:24px}#compact-new{position:absolute;width:6px;height:6px;right:5px;top:0;background:var(--pomelo-lime);outline:2px solid var(--pomelo-white)}@media(prefers-reduced-motion:reduce){.compact-wave.live b{animation:none}}
+
+header{border-bottom:1px solid var(--line)}header .brand h1{display:none}main{padding:0;display:block}#connection-view{padding:28px 24px 0;min-height:640px;display:flex;flex-direction:column}#connect-title{font-size:26px;letter-spacing:-.8px;font-weight:400}.connect-description{font-size:14px;line-height:1.65;color:var(--muted);margin:12px 0 24px}.connect-step{display:grid;grid-template-columns:22px 1fr;gap:12px;margin-bottom:20px}.step-number{width:22px;height:22px;border:1px solid var(--ink);border-radius:4px;text-align:center;font:12px/20px var(--pomelo-mono)}.connect-step h3{font-size:14px;font-weight:500;margin:0 0 10px}.helper-address{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:10px}.helper-address code{font-size:12px;overflow-wrap:anywhere}.helper-address button{flex:none}.connect-step input{padding:14px;margin-top:0;font-size:14px}.connect-step #bridge-status{font:12px/1.6 var(--pomelo-font);padding:0;background:transparent;color:var(--muted);max-height:none}.connection-memory{margin-top:auto;padding:30px 0 20px;color:var(--muted);font-size:11px}.connection-actions{display:flex;justify-content:flex-end;border-top:1px solid var(--line);margin:0 -24px;padding:16px 24px;background:var(--panel)}.onboard-primary{background:var(--ink);color:var(--panel);border-color:var(--ink);padding:11px 18px}.onboard-primary:hover:not(:disabled){background:var(--ink);opacity:.9}#workspace-view{padding:22px;display:grid;gap:18px}#setup-panel{margin:20px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{display:none}
+
+header{padding:10px 16px;height:56px}.mark{width:24px;height:30px}.header-actions{gap:4px}#helper-badge{display:none}#workspace-view{padding:0;display:block}#notes-view{min-height:620px;display:flex;flex-direction:column}#notes-title{font-size:20px;font-weight:400}.notes-head{padding:20px 16px 8px}#notes-empty{margin:auto;padding:36px 24px;text-align:center}#notes-empty h2{font-size:25px;font-weight:400;line-height:1.3}#notes-empty p{color:var(--muted);font-size:13px;margin:16px 0 22px}.note-row{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line)}.note-open{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:0;font-weight:400}.note-text{display:block;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.note-meta{display:block;color:var(--muted);font-size:12px;margin-top:4px}.note-action{flex:none;background:var(--panel);padding:6px 12px;border:1px solid var(--ink);font-size:12px}#notes-footer{margin-top:auto;display:flex;padding:12px 16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);background:var(--panel)}.notes-rec{display:flex;align-items:center;gap:12px}#notes-wave{display:flex;align-items:center;gap:3px;height:26px}#notes-wave b{width:3px}#notes-record{border:1px solid var(--line);width:32px;height:32px}#notes-status{padding:0 16px;font-size:12px;color:var(--muted)}#review-view,#capture-view{margin:16px}.note-row button:hover:not(:disabled){background:transparent}#post-all{font-size:13px;padding:10px 14px}
+
+/* notes-14 · inline review (B) */
+.note-inline{display:flex;flex-direction:column;gap:10px;padding:16px;border-bottom:1px solid var(--line);background:var(--pomelo-paper);box-shadow:inset 3px 0 0 var(--pomelo-ink)}
+.inline-target,.inline-label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.inline-label{font-weight:500}
+.note-inline .pixel-icon{width:20px;height:20px;flex:none}
+.inline-comment{margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.inline-edit{width:100%;min-height:96px;resize:vertical;padding:10px 12px;border:0;box-shadow:inset 0 0 0 1.5px var(--pomelo-ink);font-size:15px;line-height:1.5;background:var(--pomelo-white);color:var(--pomelo-ink)}
+.inline-said{margin:0;padding:10px 12px;border-radius:5px;background:var(--pomelo-white);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.inline-note{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+.inline-skel{display:flex;flex-direction:column;gap:8px}.inline-skel span{display:block;height:13px;border-radius:3px;background:var(--line)}
+.inline-actions{display:flex;align-items:center;gap:8px}.inline-actions .spacer{flex:1}
+.inline-link{border:0;background:transparent;padding:0;color:var(--pomelo-link);font-size:13px;font-weight:500}
+.inline-quiet{flex:none;border:0;background:transparent;color:var(--muted);padding:6px 8px;font-size:12px}
+.inline-post{flex:none;border:0;background:var(--pomelo-ink);color:var(--pomelo-white);padding:7px 14px;font-size:12px}
+#notes-toast{position:fixed;left:16px;right:16px;bottom:76px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:5px;background:var(--pomelo-ink);color:var(--pomelo-white);font-size:13px;z-index:5}
+#post-sheet-backdrop{position:fixed;inset:0;background:rgba(50,54,50,.18);z-index:6}
+#post-sheet{position:fixed;left:0;right:0;bottom:0;padding:18px 16px 16px;background:var(--pomelo-white);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;z-index:7}
+#post-sheet h2{margin:0;font-size:18px;font-weight:400}#post-sheet ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+#post-sheet li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}#post-sheet li small{font-size:12px;color:var(--muted)}
+#post-sheet .sheet-actions{display:flex;align-items:center;gap:8px}#post-sheet .sheet-actions .spacer{flex:1}
+.notes-head{display:flex;align-items:center;gap:8px}.notes-head h2{flex:1}#notes-select{flex:none}.note-check{flex:none;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px var(--pomelo-ink);display:grid;place-items:center}.note-check[aria-checked="true"]{background:var(--pomelo-lime);box-shadow:none}.note-row.is-selected{background:var(--pomelo-wash)}#notes-delete{border:0;background:transparent;color:var(--pomelo-ink);padding:8px 4px;font-size:13px;text-decoration:underline;text-underline-offset:3px}#notes-toast-undo{border:0;background:transparent;color:#C7F08F;padding:0;font-size:13px;font-weight:500}
+#notes-view{min-height:calc(100vh - 57px)!important}.onboard-primary:hover:not(:disabled),.inline-post:hover:not(:disabled){background:var(--pomelo-ink)!important;color:var(--pomelo-white)!important;opacity:.9}#notes-footer{position:sticky;bottom:0;z-index:4}.note-main{flex:1;min-width:0}.note-main .note-open{display:block;width:100%}.note-actions{flex:none;display:flex;gap:6px}.note-locate{border:0;background:transparent;padding:0;color:var(--pomelo-link);font-size:12px;font-weight:500}.note-locate:hover{text-decoration:underline}.notes-head{position:sticky;top:0;z-index:3;background:var(--pomelo-paper)}#notes-select-all{flex:none}
+.unclear-toggle{width:100%;display:flex;align-items:center;gap:8px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left;font-size:13px;color:var(--pomelo-ink)}.unclear-toggle .caret{width:12px;color:var(--muted)}.unclear-toggle .hint-r{margin-left:auto;color:var(--pomelo-link);font-size:12px}.unclear-toggle:hover{background:var(--pomelo-wash)}
+.notes-sub{margin:-4px 0 0;padding:0 16px 8px;font-size:12px;color:var(--muted)}.notes-sub .inline-link{font-size:12px}
+.note-action.note-review{background:transparent;border-color:var(--line);color:var(--pomelo-ink)}.note-action.note-review:hover:not(:disabled){background:transparent!important;border-color:var(--pomelo-ink)}
+.empty-art{margin:0 auto 18px;color:var(--pomelo-ink);width:64px}.empty-art-svg{display:block;width:64px!important;height:80px!important;shape-rendering:crispEdges}#notes-empty #record-toggle{width:100%;max-width:320px;padding:12px 18px;font-size:14px}.done-check{color:var(--muted)}#notes-done h2{margin-top:6px}
+#notes-done{margin:auto;padding:36px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}#notes-done h2{font-size:28px;font-weight:400;margin:0}#notes-done p{margin:0;color:var(--muted);font-size:13px}
+
+/* Quiet chrome and individually readable feedback cards. */
+header .brand{gap:16px}#settings-toggle{width:32px;height:32px;color:var(--muted)}#settings-toggle .pixel-icon{width:24px;height:24px}#collapse-plugin{display:flex;align-items:center;gap:7px;font-size:12px;border:0;background:transparent;padding:8px;color:var(--muted)}
+#notes-list{padding:4px 16px 20px;display:flex;flex-direction:column;gap:12px}
+#notes-list .note-row,#notes-list .note-inline{margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
+#notes-list .note-row:not(:has(.note-check)){display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.note-context{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:var(--muted)}.note-context .pixel-icon{width:16px;height:16px;flex:none;margin-top:2px}.note-location{min-width:0;flex:1;overflow-wrap:anywhere}.note-location strong{display:block;font-weight:500;color:var(--ink)}.note-frame{display:block;font-size:11px}.note-context .note-locate{flex:none;font-size:11px}.note-state{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+#notes-list .note-text{font-size:16px;line-height:1.5;font-weight:400;overflow-wrap:anywhere}#notes-list .note-open{padding:0}#notes-list .note-actions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:12px;gap:8px}#notes-list .note-action{font-size:12px;min-height:32px;padding:6px 14px}#notes-list .note-review{border-color:transparent}#notes-list .note-inline .note-context{margin-bottom:18px}#notes-list .is-selected{background:var(--wash)}
+
+/* Selected exploration: separated header controls and frame groups. */
+.header-actions{gap:10px}.header-divider{width:1px;height:20px;background:var(--line)}#collapse-plugin{width:32px;height:32px;justify-content:center;font-size:18px}#settings-toggle{flex:none}
+.note-group{min-width:0;margin:0 0 12px}.note-group-heading{display:flex;align-items:center;gap:8px;padding:8px 2px 12px;color:var(--muted)}.note-group-heading>.pixel-icon{width:16px;height:16px;flex:none}.note-group-heading h3{margin:0;font-size:13px;font-weight:500;color:var(--ink);min-width:0;overflow-wrap:anywhere}.note-group-count{font-size:11px;white-space:nowrap}.note-group-heading .note-locate{margin-left:auto;flex:none;font-size:11px}.note-group-cards{display:flex;flex-direction:column;gap:10px}#notes-list .note-row,#notes-list .note-inline{background:var(--panel)}
+</style></head>
+<body>
+<div id="compact-view" hidden aria-label="Pomelo compact controls"><div id="compact-wave" class="compact-wave" role="status" aria-label="Microphone off" title="Microphone off"><b></b><b></b><b></b><b></b><b></b></div><button id="compact-stop" aria-label="Stop listening" title="Stop listening" disabled><span class="stop-square"></span></button><div class="compact-divider"></div><button id="compact-review" aria-label="Open feedback" title="Open feedback"><svg xmlns="http://www.w3.org/2000/svg" class="pixel-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 3h14v2h3v2h2v3h1v11h-2v3h-3v2H14v2h-3v2H8v-6H5v-2H3V9h2V6h4z"/></svg><span id="compact-new" hidden></span><span id="compact-count">0</span></button></div>
+<div id="full-view">
+<header><div class="brand"><span class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g stroke="currentColor" stroke-width="1"><path d="M14 16h3v2h2v2h2v2h2v3h2v8h-2v3h-3v2H9v-2H6v-3H4v-8h2v-3h2v-2h2v-2h4z"/><path d="M15 16v-5"/></g><g stroke="var(--pomelo-lime,#70D600)" stroke-width="1"><path d="M15 11V7h2V5h2V3h8v4h-2v2h-5v2z"/><path d="M26 19h2v-2h2M27 24h4M26 28h2v2h2"/></g><path d="M11 27h2v2h-2zM18 27h2v2h-2z" fill="currentColor"/></svg></span><div><h1>pomelo</h1><p>Your words, in the right place.</p></div></div><div class="header-actions"><button id="settings-toggle" class="icon-button" aria-label="Connection settings" title="Connection settings"><svg xmlns="http://www.w3.org/2000/svg" class="pixel-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 2h6v4h3V4h3v3h3v3h-2v3h4v6h-4v3h2v3h-3v3h-3v-2h-3v4h-6v-4h-3v2H7v-3H4v-3h2v-3H2v-6h4v-3H4V7h3V4h3v2h3z M13 11h6v2h2v6h-2v2h-6v-2h-2v-6h2z"/></svg></button><span class="header-divider" aria-hidden="true"></span><button id="collapse-plugin" class="quiet" aria-label="Collapse plugin" title="Collapse plugin"><span aria-hidden="true">↙</span></button><span class="badge" id="helper-badge" role="status">Not connected</span></div></header>
+<main><section id="connection-view" aria-labelledby="connect-title"><h2 id="connect-title">Connect your mic helper</h2><p class="connect-description">Pomelo listens from a browser tab while you work in Figma.</p><div class="connect-step"><span class="step-number">1</span><div><h3>Open the helper</h3><div class="helper-address"><code>http://localhost:4318</code><button id="copy-helper-url" class="quiet">Copy</button></div><button id="open-helper-link" class="quiet">Open in browser ↗</button></div></div><div class="connect-step"><span class="step-number">2</span><div><h3>Paste the helper’s pairing code</h3><p class="hint">In the helper, open ⚙ and choose Copy pairing code.</p><label class="sr-only" for="pairing">Helper pairing code</label><input id="pairing" type="password" autocomplete="off" placeholder="Paste pairing code here"><pre id="bridge-status" role="status">Waiting for the helper…</pre></div></div><p id="copy-url-status" class="hint" role="status"></p><p class="connection-memory">Kept for this session only. Closing the plugin clears the connection.</p><div class="connection-actions"><button id="open-helper" class="onboard-primary">Open helper ↗</button><button id="connect-helper" class="onboard-primary" hidden>Connect helper →</button></div></section><details class="settings" id="setup-panel"><summary>Session setup</summary><div class="details-body">
+<button id="settings-back" class="quiet">← Back</button><p class="hint">Manage your comment account and connection.</p><button id="disconnect-helper" class="quiet">Disconnect microphone helper</button>
+<div class="group-label">Native Figma comments</div><p class="hint">Use the key of this exact file or branch. Comments are posted under your Figma account.</p>
+<label>Figma file key<input id="file-key" autocomplete="off" spellcheck="false" placeholder="File key, not the full URL"></label>
+<label>Figma personal access token<input id="token" type="password" autocomplete="off" placeholder="Requires file_comments:write"></label>
+<button id="clear-token" class="quiet">Clear Figma token</button><p class="hint">Credentials stay in memory. Reopening Pomelo requires reconnecting.</p>
+<details class="diagnostics"><summary>Connection &amp; technical details</summary><div class="details-body">
+<div class="group-label">Selection messages</div><pre id="selection">Waiting for Figma…</pre><pre id="transport">No host messages observed.</pre><pre id="connection">Connecting…</pre><button id="reconnect">Reconnect selection</button>
+<div class="group-label">Transcript matching</div><pre id="segment">No speech segments received.</pre><pre id="draft-target">Manual comment: captures current selection when posted.</pre>
+<div class="group-label">Comment request / response</div><pre id="comment-status">Credentials stay in this iframe's memory; never saved.</pre>
+<details><summary>In-plugin microphone probe</summary><pre id="capabilities"></pre><p class="hint">Figma may block microphone access. Use the Chrome helper for recording. Speech recognition may use the browser provider's service.</p><label>Recognition language<input id="language" value="en-US"></label><div class="button-row"><button id="mic">Test microphone</button><button id="stop" disabled>Stop</button></div><pre id="audio-status">Not tested.</pre><label>Live transcript<textarea id="transcript" rows="3" readonly></textarea></label><button id="use-transcript">Copy transcript to comment</button></details>
+</div></details></div></details><div id="workspace-view" hidden><section id="notes-view"><div class="notes-head"><h2 id="notes-title">0 notes</h2><button id="notes-select-all" class="inline-link" hidden>Select all</button><button id="notes-select" class="inline-link" hidden>Select</button></div><p id="notes-sub" class="notes-sub" hidden><span id="notes-sub-text"></span> · <button id="notes-sub-toggle" class="inline-link">Show</button></p><div id="notes-empty"><div id="empty-art" class="empty-art"><svg class="empty-art-svg" width="64" height="80" viewBox="0 0 32 40" fill="none" shape-rendering="crispEdges" aria-hidden="true"><g stroke="currentColor" stroke-width="1"><path d="M14 16h3v2h2v2h2v2h2v3h2v8h-2v3h-3v2H9v-2H6v-3H4v-8h2v-3h2v-2h2v-2h4z"/><path d="M15 16v-5"/></g><g stroke="var(--pomelo-lime,#70D600)" stroke-width="1"><path d="M15 11V7h2V5h2V3h8v4h-2v2h-5v2z"/><path d="M26 19h2v-2h2M27 24h4M26 28h2v2h2"/></g><path d="M11 27h2v2h-2zM18 27h2v2h-2z" fill="currentColor"/></svg></div><h2 id="empty-title" aria-live="polite">Ready when you are.</h2><p id="empty-hint">Talk through your designs. Pomelo captures your feedback.</p><button id="record-toggle" class="onboard-primary" disabled>Start recording</button></div><div id="notes-list"></div><div id="notes-done" hidden aria-live="polite"><svg class="done-check" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><path d="M12.5 20.5l5 5 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>All caught up.</h2><p>You’re good to go.</p></div><div id="notes-toast" role="status" hidden><span id="notes-toast-text" style="flex:1"></span><button id="notes-toast-undo" hidden>Undo</button></div><div id="post-sheet-backdrop" hidden></div><div id="post-sheet" role="dialog" aria-modal="true" aria-labelledby="post-sheet-title" hidden><h2 id="post-sheet-title"></h2><ul id="post-sheet-list"></ul><p class="inline-note">They’ll appear in Figma under your name.</p><div class="sheet-actions"><button id="post-sheet-cancel" class="inline-quiet">Cancel</button><span class="spacer"></span><button id="post-sheet-confirm" class="onboard-primary"></button></div></div><p id="notes-status" role="status"></p><div id="notes-footer" hidden><div class="notes-rec"><div id="notes-wave" class="compact-wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><button id="notes-record" class="quiet" aria-label="Start recording">▶</button></div><button id="notes-delete" hidden>Delete</button><button id="post-all" class="onboard-primary" disabled>Post all (0)</button></div></section><div hidden><button id="resume-draft" class="quiet" hidden>Continue your draft →</button><div class="intro" id="capture-intro"><div class="eyebrow">DESIGN FEEDBACK, IN PLACE</div><h2 id="flow-title">Point. Speak. Make it clear.</h2><p class="hint" id="flow-hint">Connect your microphone helper in settings to begin.</p><button class="quiet" id="setup-shortcut">Set up connection →</button></div>
+
+</div><section class="card" id="capture-view" aria-label="Spoken feedback" hidden><button id="pick-back" class="quiet">← Notes</button>
+
+<div class="eyebrow">Selected on canvas</div><div class="layer"><span class="layer-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="pixel-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 2h19v19h-4 M24 21v6H4V7h5 M9 7V2 M9 7h15v14H9z"/></svg></span><div><div id="selected-name">Select a layer</div><div id="selected-detail">Waiting for Figma connection</div></div></div>
+<div class="divider"></div>
+<div class="row"><span class="eyebrow">Spoken feedback</span><div class="nav"><span id="segment-count" class="hint">0 notes</span><button id="previous-segment" aria-label="Previous feedback">←</button><button id="next-segment" aria-label="Next feedback">→</button></div></div>
+<p id="spoken-text" class="empty">A thought worth keeping.</p><p id="segment-target">Select a layer, then choose Start listening.</p>
+<div class="button-row"><button id="use-match" class="primary" disabled>Review comment →</button><button id="use-current" class="primary" hidden>Attach to selected layer →</button></div>
+</section>
+<section class="card" id="review-view" aria-labelledby="review-title" hidden>
+<div class="row"><button id="back-to-notes" class="quiet">← All feedback</button><button id="clear-draft" class="quiet">Discard draft</button></div><h2 id="review-title" class="review-heading">Make sure it says what you mean.</h2>
+<div class="target-note"><span class="eyebrow">Comment target</span><br><span id="review-target-name">No spoken draft selected</span><div id="review-target-note" class="hint">Choose feedback above, or write a manual comment for the current selection.</div></div>
+<div class="review-grid"><label>You said<textarea id="original-transcript" rows="4" readonly placeholder="Original words stay here."></textarea></label><label>Your comment<textarea id="comment" rows="4" placeholder="Review or write your comment…"></textarea></label></div>
+<button id="restore-original" class="quiet" disabled>Use original wording</button><pre id="wording-status">Manual comment. No transcript selected.</pre>
+<details class="ai-section" id="ai-panel"><summary>Refine wording with AI <span class="hint">· optional</span></summary><div class="details-body">
+<p class="hint">Remove fillers, keep your meaning. Sends only the original transcript text to OpenAI; API usage may be charged. Always review the result.</p>
+<button id="ai-cleanup">Suggest minimal edit</button>
+<label style="margin-top:10px">AI suggestion · not applied<textarea id="ai-preview" rows="3" readonly placeholder="A suggestion appears here after your request."></textarea></label>
+<pre id="ai-status" role="status">Optional: request a minimal edit, then compare it before applying.</pre><button id="apply-ai" disabled>Apply suggestion</button>
+</div></details>
+<p class="hint">Check the target and wording, then post when ready.</p>
+<button id="save-note" class="quiet">Save to notes</button><button id="post" class="primary">Post comment ↗</button><div id="publish-result" role="status">Only posts when you choose. Nothing is published automatically.</div>
+</section>
+
+</div></main><footer><span>Made for the moment you notice.</span><span>notes-23</span></footer>
+</div><script>
+'use strict';
+const el = id => document.getElementById(id);
+function showPublishStatus(text) {
+  el('comment-status').textContent = text;
+  const first = text.split('\n')[0];
+  el('publish-result').textContent = first.startsWith('Created real comment')
+    ? 'Comment created in Figma. Check the pin on your selected element.'
+    : first.startsWith('{') ? 'Posting outcome unknown. Check Figma before retrying; technical details are below.'
+    : first === 'Not confirmed' ? 'Posting not confirmed. Check Figma before retrying; technical details are below.' : first;
+  if (text.startsWith('Enter a file key')) el('setup-panel').open = true;
+}
+
+let compactMode = false;
+let compactState = 'unknown';
+let compactStopPending = false;
+let compactStopTimer;
+let compactCommand = null;
+function setCompact(value) {
+  compactMode = value;
+  el('compact-view').hidden = !value;
+  el('full-view').hidden = value;
+  send({type:'set-compact',compact:value});
+}
+el('collapse-plugin').onclick = () => setCompact(true);
+el('compact-review').onclick = () => { setCompact(false); el('compact-new').hidden = true; };
+function updateCompact(state) {
+  compactState = state;
+  const live = state === 'listening';
+  el('compact-wave').className = 'compact-wave' + (live ? ' live' : '');
+  const label = ({listening:'Listening',starting:'Starting microphone',stopped:'Microphone off',error:'Microphone error',unknown:'Check helper connection'})[state] || 'Check helper connection';
+  el('compact-wave').title = label;
+  el('compact-wave').setAttribute('aria-label',label);
+  if ((compactCommand === 'stop' && state === 'stopped') || (compactCommand === 'start' && state === 'listening')) {
+    compactStopPending = false; compactCommand = null; clearTimeout(compactStopTimer);
+  }
+  const stopping = ['listening','starting'].includes(state);
+  el('compact-stop').innerHTML = stopping ? '<span class="stop-square"></span>' : '<span aria-hidden="true">▶</span>';
+  el('compact-stop').setAttribute('aria-label',stopping ? 'Stop listening' : 'Start listening');
+  el('compact-stop').title = stopping ? 'Stop listening' : 'Start listening';
+  el('compact-stop').disabled = compactStopPending || !bridgeToken || state === 'unknown';
+  el('notes-wave').className = 'compact-wave' + (live ? ' live' : '');
+  el('notes-record').textContent = stopping ? '■' : '▶';
+  el('notes-record').setAttribute('aria-label',stopping ? 'Stop recording' : 'Start recording');
+  el('record-toggle').textContent = compactStopPending ? 'Waiting for microphone…' : stopping ? 'Stop recording' : 'Start recording';
+  el('record-toggle').disabled = el('compact-stop').disabled;
+  el('notes-record').disabled = el('compact-stop').disabled;
+  renderRecordingEmptyState();
+}
+el('compact-stop').onclick = async () => {
+  if (compactStopPending || !bridgeToken) return;
+  compactCommand = ['listening','starting'].includes(compactState) ? 'stop' : 'start';
+  const command = compactCommand;
+  compactStopPending = true; updateCompact(compactState);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),5000);
+  try {
+    const response = await fetch('http://localhost:4318/control/' + command,{method:'POST',headers:{Authorization:'Bearer '+bridgeToken},signal:controller.signal,credentials:'omit',redirect:'error'});
+    if (!response.ok) throw Error('Microphone request HTTP '+response.status);
+    // A successful request is not proof that the browser microphone stopped.
+    compactStopTimer = setTimeout(() => {
+      if (!compactStopPending) return;
+      compactStopPending = false; setCompact(false);
+      el('setup-panel').open = true;
+      el('bridge-status').textContent = command === 'start' ? 'Start not confirmed. Open the browser helper, confirm consent and allow microphone access, then try Start there.' : 'Stop not confirmed. Stop the microphone in the browser helper.';
+      updateCompact(compactState);
+    },6000);
+  } catch (error) {
+    compactStopPending = false; setCompact(false); el('setup-panel').open = true;
+    el('bridge-status').textContent = error.message + '. Check microphone controls in the browser helper.';
+    updateCompact(compactState);
+  } finally { clearTimeout(timer); }
+};
+el('record-toggle').onclick = () => el('compact-stop').onclick();
+let helperLinked = false;
+function renderDepth() {
+  const settings = !!el('setup-panel').open;
+  el('connection-view').hidden = helperLinked || settings;
+  el('workspace-view').hidden = !helperLinked || settings;
+  el('helper-badge').hidden = !helperLinked;
+  el('collapse-plugin').hidden = !helperLinked || settings;
+}
+function setHelperLinked(value) {
+  if (value && !helperLinked) el('setup-panel').open = false;
+  helperLinked = value;
+  renderDepth();
+}
+function toggleSettings() { el('setup-panel').open = !el('setup-panel').open; renderDepth(); }
+el('settings-toggle').onclick = toggleSettings;
+el('settings-back').onclick = () => { el('setup-panel').open = false; renderDepth(); };
+el('setup-panel').ontoggle = renderDepth;
+el('setup-shortcut').onclick = () => { el('setup-panel').open = true; renderDepth(); };
+el('pairing').oninput = () => {
+  const ready = el('pairing').value.trim().length > 0;
+  el('connect-helper').hidden = !ready;
+  el('open-helper').hidden = ready;
+};
+el('open-helper').onclick = el('open-helper-link').onclick = () => send({type:'open-helper'});
+el('copy-helper-url').onclick = async () => {
+  try { await navigator.clipboard.writeText('http://localhost:4318'); el('copy-url-status').textContent = 'Helper address copied.'; }
+  catch { el('copy-url-status').textContent = 'Open http://localhost:4318 in Chrome.'; }
+};
+renderDepth();
+function showReview(show) {
+  el('resume-draft').hidden = show || !reviewedSnapshot;
+  el('review-view').hidden = !show;
+  el('capture-view').hidden = true;
+  el('capture-intro').hidden = true;
+  el('notes-view').hidden = show;
+  if (!show) renderNotes();
+}
+el('back-to-notes').onclick = () => showReview(false);
+el('resume-draft').onclick = () => showReview(true);
+function captureStatus(capture) {
+  const state = capture?.state || 'unknown';
+  updateCompact(state);
+  const labels = {listening:'Listening',starting:'Starting mic',stopped:'Mic off',error:'Check microphone',unknown:'Check helper'};
+  el('helper-badge').textContent = labels[state] || 'Check helper';
+  el('helper-badge').className = 'badge' + (state === 'listening' ? ' listening' : state === 'error' ? ' error' : '');
+  el('flow-title').textContent = state === 'listening' ? 'Go ahead. What do you notice?' : 'Point. Speak. Make it clear.';
+  el('flow-hint').textContent = state === 'listening' ? 'Keep your layer selected. Finished phrases appear below.' : 'Select a layer, then choose Start listening.';
+  el('setup-shortcut').hidden = true;
+}
+const session = 'here-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+const send = message => parent.postMessage({ pluginMessage: { ...message, session } }, '*');
+let connected = false;
+let readyAttempts = 0;
+let readyTimer;
+const selectionHistory = [];
+function handshake() {
+  if (connected) return;
+  readyAttempts++;
+  el('connection').textContent = 'Sent ready ' + readyAttempts + '; awaiting Figma acknowledgement.';
+  send({ type: 'ready' });
+  if (readyAttempts < 5) readyTimer = setTimeout(handshake, 1000);
+  else el('connection').textContent = 'No Figma acknowledgement after 5 attempts. Rerun the plugin and inspect the developer console.';
+}
+el('reconnect').onclick = () => { clearTimeout(readyTimer); connected = false; readyAttempts = 0; handshake(); };
+window.addEventListener('error', event => { el('connection').textContent = 'UI error: ' + event.message; });
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mediaAvailable = !!navigator.mediaDevices?.getUserMedia;
+const policy = document.permissionsPolicy || document.featurePolicy;
+el('capabilities').textContent = JSON.stringify({
+  secureContext: window.isSecureContext,
+  getUserMedia: mediaAvailable,
+  speechRecognition: !!Recognition,
+  microphonePolicy: policy?.allowsFeature ? policy.allowsFeature('microphone') : 'not inspectable',
+  userAgent: navigator.userAgent,
+}, null, 2);
+function audioLog(text) {
+  el('audio-status').textContent += '\n' + new Date().toISOString() + ' ' + text;
+}
+const errorText = error => JSON.stringify({ name: error.name, message: error.message, constraint: error.constraint });
+let recognition = null;
+let audioRun = 0;
+let pendingMedia = false;
+function stopAudio() {
+  audioRun++;
+  if (recognition) { recognition.abort(); recognition = null; }
+  el('stop').disabled = true;
+  el('mic').disabled = pendingMedia;
+}
+el('mic').onclick = () => {
+  const run = ++audioRun;
+  el('audio-status').textContent = '';
+  el('transcript').value = '';
+  el('mic').disabled = true;
+  el('stop').disabled = false;
+  // Independent probes: speech can fail even when getUserMedia succeeds, and vice versa.
+  if (mediaAvailable) {
+    pendingMedia = true;
+    audioLog('getUserMedia: awaiting permission/result (Stop cannot dismiss a browser permission prompt).');
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      stream.getTracks().forEach(track => track.stop());
+      if (run === audioRun) audioLog('getUserMedia: success; all test tracks stopped.');
+    }).catch(error => {
+      if (run === audioRun) audioLog('getUserMedia: ' + errorText(error));
+    }).finally(() => {
+      pendingMedia = false;
+      if (!recognition) el('mic').disabled = false;
+    });
+  } else audioLog('getUserMedia: unavailable; no API to invoke.');
+  if (!Recognition) {
+    audioLog('SpeechRecognition/webkitSpeechRecognition: unavailable; no API to invoke.');
+    if (!pendingMedia) el('mic').disabled = false;
+    return;
+  }
+  try {
+    const current = new Recognition();
+    recognition = current;
+    current.lang = el('language').value.trim() || 'en-US';
+    current.continuous = true;
+    current.interimResults = true;
+    current.onstart = () => { if (run === audioRun) audioLog('SpeechRecognition: started.'); };
+    current.onresult = event => {
+      if (run !== audioRun) return;
+      el('transcript').value = Array.from(event.results, result => result[0].transcript).join(' ');
+    };
+    current.onerror = event => {
+      if (run === audioRun) audioLog('SpeechRecognition error: ' + JSON.stringify({ error: event.error, message: event.message ?? '' }));
+    };
+    current.onend = () => {
+      if (run !== audioRun) return;
+      audioLog('SpeechRecognition: ended.');
+      recognition = null;
+      el('mic').disabled = pendingMedia;
+      el('stop').disabled = !pendingMedia;
+    };
+    current.start();
+  } catch (error) {
+    recognition = null;
+    audioLog('SpeechRecognition: ' + errorText(error));
+    el('mic').disabled = pendingMedia;
+  }
+};
+el('stop').onclick = () => { stopAudio(); audioLog('Stopped. Any pending microphone stream will be stopped immediately if permission resolves.'); };
+window.addEventListener('pagehide', stopAudio);
+el('use-transcript').onclick = () => { clearDraft(); el('comment').value = el('transcript').value; };
+el('clear-token').onclick = () => { el('token').value = ''; };
+let requestId = 0;
+let pendingPost = null;
+el('post').onclick = () => {
+  if (postingNotes || el('post').disabled) return;
+  const sent = noteDrafts.get(editingNoteId);
+  if (sent?.posted || sent?.uncertain) { showPublishStatus('This note was already sent. Check native comments before retrying.'); return; }
+  if (aiPending) { showPublishStatus('Wait for the AI suggestion, then review before posting.'); return; }
+
+  const fileKey = el('file-key').value.trim();
+  const token = el('token').value.trim();
+  const message = el('comment').value.trim();
+  if (!/^[a-zA-Z0-9_-]+$/.test(fileKey) || !token || !message) {
+    showPublishStatus('Enter a file key (not a URL), token, and comment.');
+    return;
+  }
+  el('post').disabled = true;
+  if (reviewedSnapshot) { void postComment(reviewedSnapshot, { fileKey, token, message, noteId:editingNoteId }); return; }
+  const id = ++requestId;
+  pendingPost = { id, fileKey, token, message, timer: setTimeout(() => {
+    if (pendingPost?.id === id) {
+      pendingPost = null;
+      el('post').disabled = false;
+      showPublishStatus('No selection response from Figma; nothing sent.');
+    }
+  }, 5000) };
+  showPublishStatus('Capturing current selection…');
+  send({ type: 'capture-comment-target', requestId: id });
+};
+// Comment pins land on the layer's centre. When that spot is already taken (by a comment from this session
+// or one already in the file), step sideways so pins on the same frame don't stack on top of each other.
+const PIN_STEP = 36;
+const placedPins = [];
+function pinStep(i) { const xs = [0, 1, -1, 2, -2]; return { dx: xs[i % 5] * PIN_STEP, dy: Math.floor(i / 5) * PIN_STEP }; }
+function freeAnchor(anchor, taken) {
+  for (let i = 0; i < 50; i++) {
+    const { dx, dy } = pinStep(i), x = anchor.node_offset.x + dx, y = anchor.node_offset.y + dy;
+    const clash = taken.some(p => p.node_id === anchor.node_id && Math.abs(p.x - x) < PIN_STEP / 2 && Math.abs(p.y - y) < PIN_STEP / 2);
+    if (!clash) return { node_id: anchor.node_id, node_offset: { x, y } };
+  }
+  return anchor;
+}
+async function existingPins(fileKey, token) {   // best effort: if this fails we only avoid this session's pins
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch('https://api.figma.com/v1/files/' + encodeURIComponent(fileKey) + '/comments', { method: 'GET', headers: { 'X-Figma-Token': token }, signal: controller.signal, credentials: 'omit', redirect: 'error' });
+    if (!response.ok) return [];
+    const data = JSON.parse(await response.text());
+    return (Array.isArray(data?.comments) ? data.comments : [])
+      .map(c => c?.client_meta).filter(m => m && typeof m.node_id === 'string' && m.node_offset && Number.isFinite(m.node_offset.x) && Number.isFinite(m.node_offset.y))
+      .map(m => ({ node_id: m.node_id, x: m.node_offset.x, y: m.node_offset.y }));
+  } catch { return []; } finally { clearTimeout(timeout); }
+}
+async function postComment(snapshot, job) {
+  if (snapshot.nodes.length !== 1) {
+    showPublishStatus('Select exactly one layer; nothing sent.');
+    el('post').disabled = false;
+    return;
+  }
+  const node = snapshot.nodes[0];
+  if (!node.commentAnchor) {
+    showPublishStatus('This layer has no usable containing frame. Select a frame or a layer inside one; nothing sent.');
+    el('post').disabled = false;
+    job.token = '';
+    return;
+  }
+  const anchor = freeAnchor(node.commentAnchor, placedPins.concat(await existingPins(job.fileKey, job.token)));
+  const body = { message: job.message, client_meta: anchor };
+  const context = JSON.stringify({ target: { name: node.name, id: node.id, type: node.type }, capturedAt: snapshot.timestamp, request: body }, null, 2);
+  showPublishStatus('Posting…\n' + context);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  // Redact the entered token even if a server/proxy unexpectedly echoes it.
+  const redact = value => String(value).split(job.token).join('[REDACTED]');
+  try {
+    const response = await fetch('https://api.figma.com/v1/files/' + encodeURIComponent(job.fileKey) + '/comments', {
+      method: 'POST', headers: { 'X-Figma-Token': job.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body), signal: controller.signal, credentials: 'omit', redirect: 'error',
+    });
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); } catch { result = null; }
+    const success = response.ok && result?.id;
+    if (success) placedPins.push({ node_id: anchor.node_id, x: anchor.node_offset.x, y: anchor.node_offset.y });
+    if (job.noteId) {
+      const prior = noteDrafts.get(job.noteId) || {};
+      noteDrafts.set(job.noteId,{...prior,text:job.message,snapshot,posted:!!success,uncertain:!success});
+      renderNotes();
+    }
+    showPublishStatus((success ? 'Created real comment ' + result.id : 'Not confirmed') +
+      '\nHTTP ' + response.status + ' ' + response.statusText +
+      '\nRetry-After: ' + (response.headers.get('Retry-After') || 'not provided/exposed') +
+      '\nResponse: ' + redact(raw) + '\n' + context +
+      (success ? '\nInspect the native comment pin in Figma; returned client_meta is shown above.' : '\nCheck Figma before retrying; no automatic retries.'));
+    return !!success;
+  } catch (error) {
+    if (job.noteId) { const prior=noteDrafts.get(job.noteId)||{}; noteDrafts.set(job.noteId,{...prior,text:job.message,snapshot,uncertain:true}); renderNotes(); }
+    showPublishStatus(redact(errorText(error)) + '\n' + context +
+      '\nOutcome unknown: network/CORS/CSP/timeout failures may hide a successful POST. Check native comments before retrying. See the Figma developer console for browser-level details.');
+  } finally {
+    clearTimeout(timeout);
+    job.token = '';
+    el('post').disabled = false;
+  }
+}
+window.onmessage = event => {
+  // Host forwarding can change source identity; the per-launch session correlates replies.
+  const message = event.data?.pluginMessage;
+  el('transport').textContent = 'Host message: type=' + String(message?.type || 'unrecognized') + '; session=' + (message?.session === session ? 'matched' : 'mismatch/missing');
+  if (!message || message.session !== session) return;
+  if (message.type === 'selection' && Array.isArray(message.snapshot?.nodes)) {
+    connected = true;
+    clearTimeout(readyTimer);
+    el('connection').textContent = 'Received #' + message.sequence + ' ' + message.reason + ' at ' + new Date().toISOString();
+    el('selection').textContent = JSON.stringify(message.snapshot, null, 2);
+    const selected = message.snapshot.nodes;
+    el('selected-name').textContent = selected.length === 1 ? selected[0].name : selected.length ? selected.length + ' layers selected' : 'Select a layer';
+    el('selected-detail').textContent = selected.length === 1 ? selected[0].type.toLowerCase() + ' · ' + selected[0].id : 'Choose one element for contextual feedback';
+    selectionHistory.push(message.snapshot);
+    if (selectionHistory.length > 2000) selectionHistory.shift();
+  }
+  if (message?.type === 'focus-result' && !message.ok) notesToast('That frame isn’t on the canvas anymore.');
+  if (message?.type === 'comment-target' && pendingPost && message.requestId === pendingPost.id) {
+    const job = pendingPost;
+    pendingPost = null;
+    clearTimeout(job.timer);
+    void postComment(message.snapshot, job);
+  }
+};
+let bridgeRun = 0;
+let bridgeTimer;
+let bridgeController;
+let bridgeCursor = 0;
+let bridgeSession = null;
+let bridgeToken = '';
+const segments = [];
+let segmentIndex = -1;
+let reviewedSnapshot = null;
+let originalTranscript = null;
+let editingNoteId = null;
+const noteDrafts = new Map();
+let postingNotes = false;
+function wordingStatus() {
+  invalidateAI();
+  if (originalTranscript === null) return;
+  el('wording-status').textContent = el('comment').value === originalTranscript
+    ? 'Original transcript unchanged. Check recognition accuracy and target before posting.'
+    : 'Wording changed. Compare both texts: preserve reasons, numbers, uncertainty, and suggestions. The original stays unchanged.';
+}
+function clearDraft() {
+  showReview(false);
+  el('review-target-name').textContent = 'Current canvas selection';
+  el('review-target-note').textContent = 'Manual comment: target captured when you post.';
+  invalidateAI();
+  reviewedSnapshot = null;
+  el('resume-draft').hidden = true;
+  originalTranscript = null;
+  el('original-transcript').value = '';
+  el('restore-original').disabled = true;
+  el('wording-status').textContent = 'Manual comment. No transcript selected.';
+  el('draft-target').textContent = 'Manual comment: captures current selection when posted.';
+}
+el('comment').oninput = wordingStatus;
+el('restore-original').onclick = () => {
+  if (originalTranscript === null) return;
+  el('comment').value = originalTranscript;
+  wordingStatus();
+};
+function matchedSnapshot(segment) {
+  const before = selectionHistory.filter(s => Date.parse(s.timestamp) <= segment.startedAt);
+  const initial = before.at(-1);
+  if (!initial || initial.nodes.length !== 1) return null;
+  const signature = s => s.pageId + ':' + s.nodes.map(n => n.id).join(',');
+  const changed = selectionHistory.some(s => Date.parse(s.timestamp) > segment.startedAt && Date.parse(s.timestamp) <= segment.endedAt && signature(s) !== signature(initial));
+  return changed ? null : initial;
+}
+function showSegment() {
+  renderNotes();
+  const segment = segments[segmentIndex];
+  if (!segment) return;
+  const matched = matchedSnapshot(segment);
+  el('segment').textContent = (segmentIndex + 1) + '/' + segments.length + '\n' + segment.text + '\n' + new Date(segment.startedAt).toISOString() + ' – ' + new Date(segment.endedAt).toISOString() + '\n' + (matched ? 'Suggested target: ' + matched.nodes[0].name : 'Target uncertain: selection changed, was empty/multiple, or history is missing. Select the intended layer and use current selection.') + '\nTiming is estimated from browser events. Review the target.';
+  el('use-match').disabled = !matched;
+  el('use-match').hidden = !matched;
+  el('use-current').hidden = !!matched;
+  el('spoken-text').textContent = segment.text;
+  el('spoken-text').className = '';
+  el('segment-count').textContent = (segmentIndex + 1) + ' / ' + segments.length;
+  el('segment-target').textContent = matched ? 'Suggested target · ' + matched.nodes[0].name : 'Which layer is this about? Select it on the canvas, then attach it below.';
+}
+function reviewSegment(useCurrent) {
+  const segment = segments[segmentIndex];
+  const snapshot = useCurrent ? selectionHistory.at(-1) : segment && matchedSnapshot(segment);
+  if (!segment || !snapshot || snapshot.nodes.length !== 1 || !snapshot.nodes[0].commentAnchor) {
+    el('segment-target').textContent = 'Select one layer inside a frame, then try again.'; el('draft-target').textContent = el('segment-target').textContent; return;
+  }
+  showReview(true);
+  editingNoteId = segment.id;
+  reviewedSnapshot = JSON.parse(JSON.stringify(snapshot));
+  el('review-target-name').textContent = snapshot.nodes[0].name;
+  el('review-target-note').textContent = 'Target locked to this draft. Selecting another layer will not change it.';
+  // Preserve the received transcript verbatim, separately from editable wording.
+  originalTranscript = segment.text;
+  el('original-transcript').value = originalTranscript;
+  el('comment').value = originalTranscript;
+  el('restore-original').disabled = false;
+  wordingStatus();
+  el('draft-target').textContent = 'Draft target: ' + snapshot.nodes[0].name + ' (' + snapshot.nodes[0].id + '), frame ' + snapshot.nodes[0].commentAnchor.node_id + '. Frozen from ' + snapshot.timestamp + '. This target stays fixed even if you select another layer or browse another segment. Compare the original and draft below. AI cannot change this target.';
+}
+el('previous-segment').onclick = () => { segmentIndex = Math.max(0, segmentIndex - 1); showSegment(); };
+el('next-segment').onclick = () => { segmentIndex = Math.min(segments.length - 1, segmentIndex + 1); showSegment(); };
+el('use-match').onclick = () => reviewSegment(false);
+el('use-current').onclick = () => reviewSegment(true);
+el('clear-draft').onclick = clearDraft;
+function disconnectBridge() {
+  setHelperLinked(false);
+  invalidateAI();
+  bridgeRun++; clearTimeout(bridgeTimer); bridgeController?.abort(); bridgeToken = '';
+  updateCompact('unknown');
+  el('helper-badge').textContent = 'Not connected';
+  el('helper-badge').className = 'badge';
+  el('flow-hint').textContent = 'Connect your microphone helper in settings to begin.';
+  el('setup-shortcut').hidden = false;
+  el('bridge-status').textContent = 'Disconnected. Stop the microphone in the helper too.';
+}
+el('disconnect-helper').onclick = disconnectBridge;
+window.addEventListener('pagehide', disconnectBridge);
+el('connect-helper').onclick = async () => {
+  disconnectBridge();
+  if (!connected) { el('bridge-status').textContent = 'Connect Figma selection first.'; return; }
+  bridgeToken = el('pairing').value.trim();
+  if (!/^[a-f0-9]{48}$/.test(bridgeToken)) { el('bridge-status').textContent = 'Paste the helper pairing code, not your Figma token.'; bridgeToken = ''; return; }
+  bridgeCursor = 0; bridgeSession = null;
+  const run = bridgeRun;
+  async function poll() {
+    if (run !== bridgeRun) return;
+    bridgeController = new AbortController();
+    const timeout = setTimeout(() => bridgeController.abort(), 5000);
+    try {
+      const response = await fetch('http://localhost:4318/events?after=' + bridgeCursor, { headers: { Authorization: 'Bearer ' + bridgeToken }, signal: bridgeController.signal, credentials: 'omit', redirect: 'error' });
+      if (!response.ok) throw Error('Helper HTTP ' + response.status);
+      const batch = await response.json();
+      if (run !== bridgeRun) return;
+      if (!Number.isSafeInteger(batch.now) || Math.abs(Date.now() - batch.now) > 5000 || typeof batch.sessionId !== 'string' || !Array.isArray(batch.events)) throw Error('Invalid bridge envelope or clock mismatch');
+      if (bridgeSession && batch.sessionId !== bridgeSession) throw Error('Helper session changed; reconnect');
+      bridgeSession = batch.sessionId;
+      for (const segment of batch.events) {
+        if (!Number.isSafeInteger(segment.seq) || segment.seq !== bridgeCursor + 1 || typeof segment.text !== 'string' || !segment.text.trim() || segment.text.length > 4000 || !Number.isSafeInteger(segment.startedAt) || !Number.isSafeInteger(segment.endedAt) || segment.endedAt < segment.startedAt || segment.endedAt > batch.now + 2000 || segment.endedAt - segment.startedAt > 120000) throw Error('Invalid transcript segment');
+        bridgeCursor = segment.seq;
+        if (!segments.some(s => s.sessionId === batch.sessionId && s.id === segment.id)) {
+          segments.push({ ...segment, sessionId: batch.sessionId });
+          if (segments.length > 1000) segments.shift();
+          el('compact-count').textContent = String(visibleNoteCount());
+          if (compactMode) el('compact-new').hidden = false;
+          segmentIndex = segments.length - 1;
+          el('transcript').value = segment.text;
+          showSegment();
+        }
+      }
+      setHelperLinked(true);
+      captureStatus(batch.capture);
+      el('bridge-status').textContent = 'Local bridge connected; received ' + bridgeCursor + ' segments. Microphone state: ' + (batch.capture?.state || 'unknown') + '.';
+      bridgeTimer = setTimeout(poll, 500);
+    } catch (error) {
+      if (run === bridgeRun) { disconnectBridge(); el('bridge-status').textContent = 'Bridge stopped: ' + error.message + '. Check helper, manifest reload, and Figma console for local-network/CSP errors.'; }
+    } finally { clearTimeout(timeout); }
+  }
+  await poll();
+};
+
+let draftRevision = 0;
+let aiPending = false;
+let aiSuggestion = null;
+function invalidateAI() {
+  draftRevision++;
+  aiSuggestion = null;
+  el('apply-ai').disabled = true;
+  el('ai-preview').value = '';
+  el('ai-status').textContent = 'Optional: request a minimal edit, then compare it before applying.';
+}
+el('ai-cleanup').onclick = async () => {
+  if (aiPending) return;
+  if (!reviewedSnapshot || originalTranscript === null) { el('ai-status').textContent = 'Choose a spoken feedback draft first.'; return; }
+  if (!bridgeToken) { el('ai-status').textContent = 'Connect the browser helper first.'; return; }
+  invalidateAI();
+  const revision = draftRevision;
+  const original = originalTranscript;
+  aiPending = true;
+  el('ai-cleanup').disabled = true;
+  el('ai-status').textContent = 'Requesting a minimal edit from OpenAI… Original and layer target remain unchanged.';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 50000);
+  try {
+    const response = await fetch('http://localhost:4318/cleanup', { method:'POST', headers:{ Authorization:'Bearer ' + bridgeToken, 'Content-Type':'application/json' }, body:JSON.stringify({ original, approved:true }), signal:controller.signal, credentials:'omit', redirect:'error' });
+    const result = await response.json();
+    if (revision !== draftRevision) return;
+    if (!response.ok) throw Error(result.error || ('Helper HTTP ' + response.status));
+    if (typeof result.text !== 'string' || !result.text.trim() || result.text.length > 6000 || typeof result.needsClarification !== 'boolean' || typeof result.reason !== 'string') throw Error('Invalid AI suggestion; original preserved.');
+    el('ai-preview').value = result.text;
+    el('ai-status').textContent = (result.needsClarification ? 'Needs clarification — original preserved. ' : 'Suggestion only — not yet applied. ') + result.reason;
+    aiSuggestion = result.needsClarification ? null : { text:result.text, revision };
+    el('apply-ai').disabled = !aiSuggestion;
+  } catch (error) {
+    if (revision === draftRevision) el('ai-status').textContent = (error.name === 'AbortError' ? 'AI request timed out.' : error.message) + ' Your draft was not changed.';
+  } finally { clearTimeout(timeout); aiPending = false; el('ai-cleanup').disabled = false; }
+};
+el('apply-ai').onclick = () => {
+  if (!aiSuggestion || aiSuggestion.revision !== draftRevision) return;
+  const text = aiSuggestion.text;
+  el('comment').value = text;
+  wordingStatus();
+  el('ai-status').textContent = 'AI suggestion applied. Compare with the original and confirm the final wording before posting.';
+};
+
+const escapeNote = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderRecordingEmptyState() {
+  setTimeout(() => syncFooter(), 0);   // mic-state refresh must not re-show Post all with nothing ready
+  const live = compactState === 'listening';
+  const starting = compactState === 'starting' || (compactStopPending && compactCommand === 'start');
+  const stopping = compactStopPending && compactCommand === 'stop';
+  const recording = live || starting || stopping;
+  el('notes-footer').hidden = segments.length === 0 && !recording;
+  el('record-toggle').hidden = recording;
+  el('empty-title').textContent = stopping ? 'Stopping…' : live ? 'Listening…' : starting ? 'Starting microphone…' : compactState === 'error' ? 'Check your microphone.' : 'Ready when you are.';
+  el('empty-hint').textContent = stopping ? 'Waiting for the microphone to stop.' : live ? 'New notes will appear here.' : starting ? 'Waiting for the browser helper. Allow microphone access if prompted.' : compactState === 'error' ? 'Check consent and microphone permission in the browser helper, then try again.' : 'Talk through your designs. Pomelo captures your feedback.';
+  el('empty-art').hidden = recording || compactState === 'error';
+}
+
+// notes-14 · inline review (option B). The row opens in place: AI wording → Post, or Edit → Post.
+const ICON_LAYER='<svg class="pixel-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 2h19v19h-4 M24 21v6H4V7h5 M9 7V2 M9 7h15v14H9z"/></svg>';
+const ICON_SPARKLE='<svg class="pixel-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 5v5h-2v3H8v2H3v2h5v2h3v3h2v5h2v-5h2v-3h3v-2h5v-2h-5v-2h-3v-3h-2V5z"/><path stroke="var(--pomelo-lime,#70D600)" d="M25 2v3h-3v2h3v3h2V7h3V5h-3V2z M25 25v5 M23 27h5"/></svg>';
+let unclearOpen = false;   // notes without a known target are folded into one row
+let selectMode = false;
+const selectedIds = new Set();
+const deletedIds = new Set();   // removed from this list only; never touches Figma
+const visibleNoteCount = () => segments.filter(s => !deletedIds.has(s.id) && !noteDrafts.get(s.id)?.posted).length;
+let inline = null;   // { id, index, snapshot, mode: refining|suggested|editing|original, text, note, showSaid, posting }
+let postedCount = 0;
+const usableTarget = snap => snap && snap.nodes.length === 1 && snap.nodes[0].commentAnchor ? snap : null;
+function noteContext(snap) {
+  const node = snap.nodes[0];
+  return '<div class="note-context">' + ICON_LAYER + '<span class="note-location"><strong>' + escapeNote(node.name) + '</strong></span></div>';
+}
+function inlineHtml(s) {
+  const n = inline;
+  let body;
+  if (n.mode === 'refining') body = '<div class="inline-label" role="status">Refining your wording…</div><div class="inline-skel" aria-hidden="true"><span style="width:92%"></span><span style="width:60%"></span></div>';
+  else if (n.mode === 'editing') body = '<label class="inline-label" for="inline-edit">Your comment</label><textarea id="inline-edit" class="inline-edit">' + escapeNote(n.text) + '</textarea>';
+  else if (n.mode === 'suggested') body = '<div class="inline-label">' + ICON_SPARKLE + 'Suggested wording</div><p class="inline-comment">' + escapeNote(n.text) + '</p>';
+  else body = '<div class="inline-label">What you said</div><p class="inline-comment">' + escapeNote(n.text) + '</p>';
+  if (n.note) body += '<p class="inline-note">' + escapeNote(n.note) + '</p>';
+  const said = n.mode === 'original' ? '' : '<p class="inline-said"' + (n.showSaid || n.mode === 'refining' ? '' : ' hidden') + '>“' + escapeNote(s.text) + '”</p>';
+  let actions;
+  if (n.posting) actions = '<span class="inline-note" role="status">Posting…</span>';
+  else if (n.mode === 'editing') actions = '<button class="inline-link" data-inline="original">Use what I said</button><span class="spacer"></span><button class="inline-quiet" data-inline="cancel">Cancel</button><button class="inline-post" data-inline="post">Post</button>';
+  else if (n.mode === 'refining') actions = '<span class="spacer"></span><button class="note-action" data-inline="post-original">Post what I said</button>';
+  else actions = (n.mode === 'suggested' ? '<button class="inline-link" data-inline="said">What you said</button>' : '') + '<span class="spacer"></span><button class="note-action" data-inline="edit">Edit</button><button class="inline-post" data-inline="post">Post</button>';
+  return '<div class="note-inline" data-id="' + escapeNote(String(s.id)) + '">' + noteContext(n.snapshot) + body + said + '<div class="inline-actions">' + actions + '</div></div>';
+}
+function renderNotes() {
+  const visible = segments.map((s, i) => ({ s, i, d: noteDrafts.get(s.id) })).filter(x => !x.d?.posted && !deletedIds.has(x.s.id));
+  for (const id of [...selectedIds]) if (!visible.some(x => x.s.id === id)) selectedIds.delete(id);
+  if (selectMode && !visible.length) selectMode = false;
+  const allDone = segments.length > 0 && visible.length === 0;
+  const isUnclearEarly = ({ s, d }) => !(inline && inline.id === s.id) && !d?.uncertain && !usableTarget(d?.snapshot || matchedSnapshot(s));
+  const unclearCount = visible.filter(isUnclearEarly).length, mainCount = visible.length - unclearCount;
+  el('notes-title').textContent = selectMode ? selectedIds.size + ' selected' : mainCount + ' ready';
+  el('notes-sub').hidden = selectMode || unclearCount === 0;
+  el('notes-sub-text').textContent = (mainCount ? '+ ' : '') + unclearCount + ' need' + (unclearCount === 1 ? 's' : '') + ' a layer';
+  el('notes-sub-toggle').textContent = unclearOpen ? 'Hide' : 'Show';
+  el('notes-sub-toggle').setAttribute('aria-expanded', String(unclearOpen));
+  el('notes-select').hidden = !visible.length || allDoneCheck(visible);
+  el('notes-select').textContent = selectMode ? 'Cancel' : 'Select';
+  const allSelected = visible.length > 0 && visible.every(x => selectedIds.has(x.s.id));
+  el('notes-select-all').hidden = !selectMode;
+  el('notes-select-all').textContent = allSelected ? 'Deselect all' : 'Select all';
+  const recordingNow = compactState === 'listening' || compactState === 'starting' || compactStopPending;
+  el('notes-empty').hidden = visible.length > 0 || (allDone && !recordingNow);
+  el('notes-done').hidden = !allDone || recordingNow;
+  document.querySelector?.('.notes-head')?.toggleAttribute?.('hidden', visible.length === 0);
+  renderRecordingEmptyState();
+  let ready = 0;
+  const isUnclear = ({ s, d }) => !(inline && inline.id === s.id) && !d?.uncertain && !usableTarget(d?.snapshot || matchedSnapshot(s));
+  const clearRows = visible.filter(x => !isUnclear(x)), unclearRows = visible.filter(isUnclear);
+  const showUnclear = unclearOpen || selectMode;
+  const rowHtml = ({ s, i, d }) => {
+    if (selectMode) {
+      const on = selectedIds.has(s.id), rv = !!(d && !d.uncertain && usableTarget(d.snapshot));
+      const tg = usableTarget(d?.snapshot || matchedSnapshot(s));
+      const m = d?.uncertain ? 'Check Figma before retrying' : tg ? 'on ' + tg.nodes[0].name + (rv ? ' · reviewed' : '') : 'Layer unclear — won’t be posted';
+      return '<div class="note-row' + (on ? ' is-selected' : '') + '"><button class="note-check" role="checkbox" aria-checked="' + on + '" aria-label="Select note" data-toggle="' + i + '">' + (on ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' : '') + '</button><button class="note-open" data-toggle="' + i + '"><span class="note-text">' + escapeNote(d?.text || s.text) + '</span><span class="note-meta">' + escapeNote(m) + '</span></button></div>';
+    }
+    if (inline && inline.id === s.id) return inlineHtml(s);
+    const target = usableTarget(d?.snapshot || matchedSnapshot(s));
+    const reviewed = !!(d && !d.uncertain && usableTarget(d.snapshot));
+    if (target && !d?.uncertain) ready++;
+    const where = target ? noteContext(target) : '';
+    const meta = d?.uncertain ? '<span class="note-state">Check Figma before retrying</span>' : target ? where : '<span class="note-state">Layer unclear</span>';
+    const off = postingNotes ? ' disabled' : '';
+    const actions = d?.uncertain ? '<button class="note-action" data-open="' + i + '"' + off + '>Check</button>'
+      : target ? '<button class="note-action note-review" data-open="' + i + '"' + off + '>Review</button><button class="note-action" data-act="' + i + '"' + off + '>Post</button>'
+      : '<button class="note-action" data-open="' + i + '"' + off + '>Pick layer</button>';
+    return '<div class="note-row">' + meta + '<div class="note-main"><button class="note-open" data-open="' + i + '"><span class="note-text">' + escapeNote(d?.text || s.text) + '</span></button>' + (reviewed ? '<span class="note-state">Reviewed</span>' : '') + '</div><div class="note-actions">' + actions + '</div></div>';
+  };
+  const groups = new Map();
+  for (const row of clearRows) {
+    const snap = usableTarget(inline?.id === row.s.id ? inline.snapshot : row.d?.snapshot || matchedSnapshot(row.s));
+    const node = snap?.nodes[0];
+    const frameId = node?.commentAnchor?.node_id;
+    const key = frameId ? (snap.pageId || '') + ':' + frameId : 'unknown';
+    if (!groups.has(key)) groups.set(key, { snap, frameId, rows: [] });
+    groups.get(key).rows.push(row);
+  }
+  const groupedHtml = [...groups.values()].map(group => {
+    const node = group.snap?.nodes[0];
+    const name = node ? node.frameName || (node.id === group.frameId ? node.name : 'Frame ' + group.frameId) : 'Check posting status';
+    return '<section class="note-group"><div class="note-group-heading">' + ICON_LAYER + '<h3>' + escapeNote(name) + '</h3><span class="note-group-count">' + group.rows.length + ' note' + (group.rows.length === 1 ? '' : 's') + '</span>' + (group.snap ? locateBtn(group.snap) : '') + '</div><div class="note-group-cards">' + group.rows.map(rowHtml).join('') + '</div></section>';
+  }).join('');
+  el('notes-list').innerHTML = groupedHtml + (showUnclear && unclearRows.length ? '<section class="note-group"><div class="note-group-heading"><h3>Needs a layer</h3><span class="note-group-count">' + unclearRows.length + '</span></div><div class="note-group-cards">' + unclearRows.map(rowHtml).join('') + '</div></section>' : '');
+  if (inline) { const d = noteDrafts.get(inline.id); if (!d?.uncertain) ready++; }
+  syncFooter(ready, allDone);
+  el('notes-list').querySelectorAll?.('[data-open]').forEach(b => b.onclick = () => openInline(Number(b.dataset.open)));
+  el('notes-list').querySelectorAll?.('[data-act]').forEach(b => b.onclick = () => postRow(Number(b.dataset.act)));
+  el('notes-list').querySelectorAll?.('[data-focus]').forEach(b => b.onclick = e => { e.stopPropagation?.(); send({ type: 'focus-node', nodeId: b.dataset.focus }); });
+  el('notes-list').querySelectorAll?.('[data-toggle]').forEach(b => b.onclick = () => { const id = segments[Number(b.dataset.toggle)].id; selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id); renderNotes(); });
+  el('notes-list').querySelectorAll?.('[data-inline]').forEach(b => b.onclick = () => inlineAction(b.dataset.inline));
+  if (inline?.mode === 'editing' && !inline.posting) { const t = el('inline-edit'); if (t && document.activeElement !== t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+}
+function keepReviewed() {   // a row you opened and read counts as reviewed: keep its wording for Post all
+  if (!inline || inline.posting || inline.mode === 'refining') return;
+  const prior = noteDrafts.get(inline.id);
+  if (prior?.posted || prior?.uncertain) return;
+  const text = (inline.mode === 'editing' ? (el('inline-edit')?.value ?? inline.text) : inline.text).trim();
+  if (text) noteDrafts.set(inline.id, { text, snapshot: inline.snapshot });
+}
+function openInline(index) {
+  const s = segments[index]; if (!s || postingNotes) return;
+  if (inline?.posting) return;
+  if (inline && inline.id === s.id) return;
+  keepReviewed();
+  const d = noteDrafts.get(s.id);
+  if (d?.uncertain) { el('notes-status').textContent = 'Check native Figma comments before retrying this note. Posting outcome was not confirmed.'; return; }
+  const snap = usableTarget(d?.snapshot || matchedSnapshot(s));
+  if (!snap) { inline = null; openNote(index); return; }          // target unclear → existing pick-layer flow
+  invalidateAI();
+  inline = { id: s.id, index, snapshot: JSON.parse(JSON.stringify(snap)), mode: 'original', text: d?.text || s.text, note: '', showSaid: false, posting: false };
+  segmentIndex = index; editingNoteId = s.id; reviewedSnapshot = inline.snapshot; originalTranscript = s.text;
+  if (d?.text) { inline.mode = d.text === s.text ? 'original' : 'suggested'; renderNotes(); return; }
+  if (!bridgeToken) { inline.note = 'Connect the helper to refine wording. You can post or edit what you said.'; renderNotes(); return; }
+  inline.mode = 'refining'; renderNotes(); void refineInline(inline);
+}
+async function refineInline(target) {
+  invalidateAI();
+  const revision = draftRevision, original = originalTranscript;
+  aiPending = true;
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 50000);
+  try {
+    const response = await fetch('http://localhost:4318/cleanup', { method:'POST', headers:{ Authorization:'Bearer ' + bridgeToken, 'Content-Type':'application/json' }, body:JSON.stringify({ original, approved:true }), signal:controller.signal, credentials:'omit', redirect:'error' });
+    const result = await response.json();
+    if (inline !== target || revision !== draftRevision) return;
+    if (!response.ok) throw Error(result.error || ('Helper HTTP ' + response.status));
+    if (typeof result.text !== 'string' || !result.text.trim() || result.text.length > 6000 || typeof result.needsClarification !== 'boolean') throw Error('Invalid AI suggestion.');
+    if (result.needsClarification) { target.mode = 'original'; target.text = original; target.note = 'AI left this as you said it: ' + (result.reason || 'it may need clarification.'); }
+    else { target.mode = 'suggested'; target.text = result.text.trim(); target.note = ''; }
+  } catch (error) {
+    if (inline !== target || revision !== draftRevision) return;
+    target.mode = 'original'; target.text = original;
+    target.note = 'Couldn’t refine this one' + (error.name === 'AbortError' ? ' (timed out)' : '') + '. Check the wording, then post or edit it.';
+  } finally { clearTimeout(timeout); aiPending = false; if (inline === target) renderNotes(); }
+}
+function inlineAction(act) {
+  if (!inline || inline.posting) return;
+  if (act === 'edit') { inline.prevMode = inline.mode; inline.mode = 'editing'; renderNotes(); return; }
+  if (act === 'cancel') { inline.mode = inline.prevMode || 'original'; renderNotes(); return; }
+  if (act === 'said') { inline.showSaid = !inline.showSaid; renderNotes(); return; }
+  if (act === 'original') { const t = el('inline-edit'); if (t) t.value = originalTranscript; return; }
+  if (act === 'post-original') { invalidateAI(); inline.mode = 'original'; inline.text = originalTranscript; postInline(); return; }
+  if (act === 'post') postInline();
+}
+function closeInline() { if (inline && !inline.posting) { keepReviewed(); invalidateAI(); inline = null; renderNotes(); } }
+function postInline() {
+  if (!inline || postingNotes) return;
+  const text = (inline.mode === 'editing' ? (el('inline-edit')?.value || '') : inline.text).trim();
+  if (!text) return;
+  const target = inline, id = target.id;
+  noteDrafts.set(id, { text, snapshot: target.snapshot });
+  target.text = text; if (target.mode === 'editing') target.mode = text === originalTranscript ? 'original' : 'suggested';
+  target.posting = true; renderNotes();
+  void publishNotes([id]).then(() => {
+    const d = noteDrafts.get(id);
+    if (d?.posted) { if (inline === target) inline = null; notesToast('Posted on ' + target.snapshot.nodes[0].name); }
+    else if (inline === target) target.posting = false;
+    renderNotes();
+  });
+}
+let toastTimer;
+function notesToast(text, undo) { el('notes-toast-text').textContent = text; el('notes-toast-undo').hidden = !undo; el('notes-toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el('notes-toast').hidden = true; if (undo) undoBuffer = null; }, undo ? 6000 : 2500); }
+function allDoneCheck(visible) { return segments.length > 0 && visible.length === 0; }
+function selectedReviewed() { return readyForPostAll().filter(j => selectedIds.has(j.id)); }
+function syncFooter(ready, allDone) {   // also called from the mic-state refresh
+  const pa = el('post-all'), del = el('notes-delete');
+  if (ready === undefined) { const vis = segments.filter(s => !deletedIds.has(s.id) && !noteDrafts.get(s.id)?.posted); ready = readyForPostAll().length; allDone = segments.length > 0 && vis.length === 0; }
+  if (selectMode) {
+    const n = selectedReviewed().length;
+    pa.textContent = 'Post (' + n + ')'; pa.hidden = n === 0;
+    del.textContent = 'Delete' + (selectedIds.size ? ' (' + selectedIds.size + ')' : ''); del.hidden = selectedIds.size === 0;
+    document.querySelector?.('.notes-rec')?.setAttribute('hidden', '');
+  } else {
+    pa.textContent = 'Post all (' + ready + ')';
+    pa.hidden = segments.length === 0 || ready === 0 || !!inline || allDone;   // one filled button per view
+    del.hidden = true;
+    document.querySelector?.('.notes-rec')?.removeAttribute('hidden');
+  }
+  pa.disabled = postingNotes;
+}
+function setSelectMode(on) { if (on) { keepReviewed(); invalidateAI(); inline = null; } else selectedIds.clear(); selectMode = on; renderNotes(); }
+el('notes-select').onclick = () => setSelectMode(!selectMode);
+el('notes-sub-toggle').onclick = () => { unclearOpen = !unclearOpen; renderNotes(); };
+el('notes-select-all').onclick = () => {
+  const ids = segments.filter(s => !deletedIds.has(s.id) && !noteDrafts.get(s.id)?.posted).map(s => s.id);
+  const all = ids.length > 0 && ids.every(id => selectedIds.has(id));
+  ids.forEach(id => all ? selectedIds.delete(id) : selectedIds.add(id));
+  renderNotes();
+};
+let undoBuffer = null;
+el('notes-delete').onclick = () => {
+  if (!selectedIds.size) return;
+  const ids = [...selectedIds]; ids.forEach(id => deletedIds.add(id));
+  undoBuffer = ids; selectedIds.clear(); selectMode = false; renderNotes();
+  el('compact-count').textContent = String(visibleNoteCount());
+  notesToast('Deleted ' + ids.length + (ids.length === 1 ? ' note' : ' notes') + ' from this list', true);
+};
+el('notes-toast-undo').onclick = () => {
+  if (!undoBuffer) return;
+  undoBuffer.forEach(id => deletedIds.delete(id)); undoBuffer = null;
+  el('notes-toast').hidden = true; renderNotes(); el('compact-count').textContent = String(visibleNoteCount());
+};
+function locateBtn(snap) {   // frame that holds the layer gives the most useful view; fall back to the layer itself
+  const id = snap.nodes[0].commentAnchor?.node_id || snap.nodes[0].id;
+  return '<button class="note-locate" data-focus="' + escapeNote(id) + '" title="Show and select this frame on the canvas">Show on canvas</button>';
+}
+function rowJob(s) {
+  const d = noteDrafts.get(s.id), snap = usableTarget(d?.snapshot || matchedSnapshot(s));
+  return snap ? { id: s.id, text: (d?.text || s.text).trim(), snapshot: JSON.parse(JSON.stringify(snap)) } : null;
+}
+function postRow(index) {
+  const s = segments[index]; if (!s || postingNotes) return;
+  const d = noteDrafts.get(s.id); if (d?.posted || d?.uncertain) return;
+  const job = rowJob(s); if (!job || !job.text) return;
+  noteDrafts.set(job.id, { text: job.text, snapshot: job.snapshot });   // freeze what was shown
+  return publishNotes([job.id]).then(() => { if (noteDrafts.get(job.id)?.posted) notesToast('Posted on ' + job.snapshot.nodes[0].name); renderNotes(); });
+}
+// Post all = every note with a known target, posted exactly as shown. 2+ notes are confirmed in a sheet first.
+function readyForPostAll() {
+  return segments.filter(s => { const d = noteDrafts.get(s.id); return !deletedIds.has(s.id) && !d?.posted && !d?.uncertain; })
+    .map(rowJob).filter(j => j && j.text);
+}
+let sheetJobs = [];
+function closeSheet() { el('post-sheet').hidden = true; el('post-sheet-backdrop').hidden = true; sheetJobs = []; }
+function confirmPostAll() {
+  const jobs = sheetJobs; closeSheet();
+  jobs.forEach(j => noteDrafts.set(j.id, { text: j.text, snapshot: j.snapshot }));   // freeze exactly what the sheet showed
+  const before = postedCount;
+  return publishNotes(jobs.map(j => j.id)).then(() => { const n = postedCount - before; if (n) notesToast('Posted ' + n + (n === 1 ? ' comment' : ' comments')); renderNotes(); });
+}
+el('post-all').onclick = () => {
+  if (postingNotes || (inline && !selectMode)) return;
+  sheetJobs = selectMode ? selectedReviewed() : readyForPostAll(); if (!sheetJobs.length) return;
+  if (selectMode) { selectMode = false; selectedIds.clear(); }
+  if (sheetJobs.length === 1) return confirmPostAll();
+  el('post-sheet-title').textContent = 'Post ' + sheetJobs.length + ' comments to Figma?';
+  el('post-sheet-list').innerHTML = sheetJobs.map(j => '<li><small>' + escapeNote(j.snapshot.nodes[0].name) + '</small>' + escapeNote(j.text) + '</li>').join('');
+  el('post-sheet-confirm').textContent = 'Post ' + sheetJobs.length;
+  el('post-sheet').hidden = false; el('post-sheet-backdrop').hidden = false; el('post-sheet-confirm').focus();
+};
+el('post-sheet-confirm').onclick = confirmPostAll;
+el('post-sheet-cancel').onclick = el('post-sheet-backdrop').onclick = closeSheet;
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!el('post-sheet').hidden) closeSheet(); else if (selectMode) setSelectMode(false); else closeInline(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && inline && !inline.posting && inline.mode !== 'refining') postInline();
+});
+function openNote(index) {
+  segmentIndex=index; const segment=segments[index]; if(!segment)return;
+  const saved=noteDrafts.get(segment.id);
+  if(saved?.uncertain){el('notes-status').textContent='Check native Figma comments before retrying this note. Posting outcome was not confirmed.';return;}
+  showSegment();
+  if(saved) {
+    reviewSegment(false);
+    editingNoteId=segment.id;reviewedSnapshot=JSON.parse(JSON.stringify(saved.snapshot));originalTranscript=segment.text;
+    el('original-transcript').value=segment.text;el('comment').value=saved.text;
+    el('review-target-name').textContent=saved.snapshot.nodes[0].name;showReview(true);
+  } else if(matchedSnapshot(segment)?.nodes[0]?.commentAnchor) reviewSegment(false);
+  else {el('notes-view').hidden=true;el('capture-view').hidden=false;el('review-view').hidden=true;}
+}
+el('save-note').onclick=()=>{
+  if(!editingNoteId || !reviewedSnapshot || !el('comment').value.trim() || aiPending)return;
+  const existing=noteDrafts.get(editingNoteId);
+  if(existing?.posted || existing?.uncertain){showPublishStatus('This note was already sent. Check Figma before posting again.');return;}
+  noteDrafts.set(editingNoteId,{text:el('comment').value,snapshot:JSON.parse(JSON.stringify(reviewedSnapshot))});
+  showReview(false);
+};
+async function publishNotes(ids) {
+  if(postingNotes)return;
+  const fileKey=el('file-key').value.trim(),token=el('token').value.trim();
+  if(!/^[a-zA-Z0-9_-]+$/.test(fileKey)||!token){el('setup-panel').open=true;renderDepth();el('notes-status').textContent='Add your Figma file key and token in settings.';return;}
+  const jobs=ids.map(id=>({id,...noteDrafts.get(id)})).filter(d=>d.snapshot&&!d.posted&&!d.uncertain);
+  postingNotes=true;renderNotes();let completed=0;
+  try {for(const job of jobs){const ok=await postComment(job.snapshot,{fileKey,token,message:job.text,noteId:job.id});if(!ok)break;completed++;postedCount++;}}
+  finally{postingNotes=false;renderNotes();el('notes-status').textContent=completed+' of '+jobs.length+' comments created.'+(completed<jobs.length?' Stopped after an unconfirmed request. Check Figma before retrying.':'');}
+}
+el('notes-record').onclick=()=>el('compact-stop').onclick();
+el('pick-back').onclick=()=>showReview(false);
+
+handshake();
+</script></body></html>

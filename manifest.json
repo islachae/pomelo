@@ -1,0 +1,21 @@
+{
+  "name": "Pomelo",
+  "id": "1712339099718470281",
+  "api": "1.0.0",
+  "main": "code.js",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
+  "ui": "ui.html",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://api.figma.com"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:4318"
+    ]
+  }
+}

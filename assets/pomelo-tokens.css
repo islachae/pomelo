@@ -1,0 +1,3 @@
+/* Pomelo / shared identity tokens. Lime is a fill/accent, never small text on white. */
+:root{--pomelo-lime:#70D600;--pomelo-ink:#323632;--pomelo-paper:#FAFAF8;--pomelo-white:#FFFFFF;--pomelo-line:#E4E8E0;--pomelo-muted:#626B60;--pomelo-link:#3C7010;--pomelo-wash:#F1F8E9;--pomelo-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--pomelo-mono:ui-monospace,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--pomelo-ink:#E8ECE4;--pomelo-paper:#20251F;--pomelo-white:#272D25;--pomelo-line:#434B3F;--pomelo-muted:#B4BEAE;--pomelo-link:#A0E85B;--pomelo-wash:#303D25}}

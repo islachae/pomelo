@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=480">
+<title>Pomelo — Notes panel (expanded, listening)</title>
+<!--
+  Pomelo plugin · expanded mode · Notes list
+  Reference implementation for the Figma plugin UI (480 × 680).
+
+  Layout (top → bottom)
+    header : seed logo · · · settings · collapse
+    main   : "{n} notes" · Select · ⋯   then one row per note
+    footer : waveform + Stop (left) · · · Post all (n) (right)
+
+  Rules
+  - One filled button per screen: "Post all (n)". Row "Post" buttons are outlined.
+  - A note without a locked target layer shows "Pick layer" instead of "Post"
+    and is excluded from "Post all".
+  - Waveform animates only while the helper reports audio-start + a fresh heartbeat.
+    It is a status symbol, not measured amplitude. Unknown/expired status must not look live.
+  - Stop must stop the helper's actual capture and wait for acknowledgement.
+  - Collapse only changes the plugin size; it does not stop listening.
+  - Never auto-post. Never persist credentials.
+  - Lime is a fill/accent only: never white text on lime, never lime small text on white.
+-->
+<style>
+  /* ---- tokens (assets/pomelo-tokens.css) ---- */
+  :root{
+    --pomelo-lime:#70D600; --pomelo-ink:#323632; --pomelo-paper:#FAFAF8; --pomelo-white:#FFFFFF;
+    --pomelo-line:#E4E8E0; --pomelo-muted:#626B60; --pomelo-link:#3C7010; --pomelo-wash:#F1F8E9;
+    --pomelo-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --pomelo-mono:ui-monospace,"SFMono-Regular",monospace;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --pomelo-ink:#E8ECE4; --pomelo-paper:#20251F; --pomelo-white:#272D25; --pomelo-line:#434B3F;
+    --pomelo-muted:#B4BEAE; --pomelo-link:#A0E85B; --pomelo-wash:#303D25;
+  }}
+
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:var(--pomelo-font);color:var(--pomelo-ink);background:var(--pomelo-white)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--pomelo-link);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---- panel ---- */
+  .panel{width:480px;height:680px;display:flex;flex-direction:column;background:var(--pomelo-white);overflow:hidden}
+
+  .header{height:52px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px 0 16px;border-bottom:1px solid var(--pomelo-line)}
+  .header .spacer{flex:1}
+
+  .icon-btn{width:32px;height:32px;padding:0;border:0;border-radius:5px;background:transparent;display:grid;place-items:center}
+  .icon-btn:hover{background:var(--pomelo-paper)}
+  .icon-btn.outlined{box-shadow:inset 0 0 0 1px var(--pomelo-line)}
+
+  .pixel-icon{display:block;flex:none;shape-rendering:crispEdges}
+
+  .list{flex:1;overflow-y:auto}
+  .list-head{display:flex;align-items:center;padding:18px 16px 6px}
+  .list-title{margin:0;font-size:20px;font-weight:400}
+  .list-head .spacer{flex:1}
+
+  .text-btn{height:32px;padding:0 8px;border:0;border-radius:5px;background:transparent;font-size:13px;font-weight:500;color:var(--pomelo-link)}
+  .more-btn{width:32px;height:32px;border:0;border-radius:5px;background:transparent;font-size:16px;color:var(--pomelo-muted)}
+
+  .notes{list-style:none;margin:0;padding:0}
+  .note{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--pomelo-line)}
+  .note:last-child{border-bottom:0}
+  .note-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .note-text{font-size:14px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .note-meta{font-size:12px;line-height:1.45;color:var(--pomelo-muted)}
+  .note-meta.unclear{color:var(--pomelo-ink)}
+
+  .btn{flex:none;border:0;border-radius:5px;font-weight:500;white-space:nowrap}
+  .btn-secondary{height:32px;padding:0 14px;font-size:13px;background:var(--pomelo-white);color:var(--pomelo-ink);box-shadow:inset 0 0 0 1px var(--pomelo-ink)}
+  .btn-primary{height:40px;padding:0 16px;font-size:14px;background:var(--pomelo-ink);color:var(--pomelo-white)}
+
+  .footer{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--pomelo-line)}
+  .footer .spacer{flex:1}
+
+  /* waveform: lime bars blink only while .is-listening */
+  .wave .live{opacity:1}
+  .is-listening .wave .live{animation:pomelo-wave 1s steps(3) infinite}
+  .is-listening .wave .live:nth-of-type(2){animation-delay:180ms}
+  .is-listening .wave .live:nth-of-type(3){animation-delay:360ms}
+  @keyframes pomelo-wave{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.is-listening .wave .live{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="panel is-listening" data-state="listening">
+
+  <header class="header">
+    <!-- assets/pomelo-seed.svg · 32×40 grid, shown at 28px tall -->
+    <svg class="pixel-icon" width="22" height="28" viewBox="0 0 32 40" fill="none" role="img" aria-label="Pomelo">
+      <g stroke="currentColor" stroke-width="1">
+        <path d="M14 16h3v2h2v2h2v2h2v3h2v8h-2v3h-3v2H9v-2H6v-3H4v-8h2v-3h2v-2h2v-2h4z"/>
+        <path d="M15 16v-5"/>
+      </g>
+      <g stroke="var(--pomelo-lime)" stroke-width="1">
+        <path d="M15 11V7h2V5h2V3h8v4h-2v2h-5v2z"/>
+        <path d="M26 19h2v-2h2M27 24h4M26 28h2v2h2"/>
+      </g>
+      <path d="M11 27h2v2h-2zM18 27h2v2h-2z" fill="currentColor"/>
+    </svg>
+    <span class="spacer"></span>
+    <button class="icon-btn" type="button" aria-label="Settings">
+      <!-- assets/pomelo-settings.svg -->
+      <svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M13 2h6v4h3V4h3v3h3v3h-2v3h4v6h-4v3h2v3h-3v3h-3v-2h-3v4h-6v-4h-3v2H7v-3H4v-3h2v-3H2v-6h4v-3H4V7h3V4h3v2h3z M13 11h6v2h2v6h-2v2h-6v-2h-2v-6h2z"/></svg>
+    </button>
+    <button class="icon-btn" type="button" aria-label="Collapse to compact mode">
+      <!-- not in the asset set yet: placeholder in the same 1px style -->
+      <svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M19 4v9h9 M12 28v-9H3 M20 12l8-8 M12 20l-8 8"/></svg>
+    </button>
+  </header>
+
+  <main class="list">
+    <div class="list-head">
+      <h1 class="list-title">3 notes</h1>
+      <span class="spacer"></span>
+      <button class="text-btn" type="button">Select</button>
+      <button class="more-btn" type="button" aria-label="More options">⋯</button>
+    </div>
+
+    <ul class="notes">
+      <li class="note" data-target="Button / Primary">
+        <div class="note-body">
+          <span class="note-text">Make this button about 44px tall — it’s hard to tap at the current size.</span>
+          <span class="note-meta">on Button / Primary</span>
+        </div>
+        <button class="btn btn-secondary" type="button">Post</button>
+      </li>
+      <li class="note" data-target="Card / Summary">
+        <div class="note-body">
+          <span class="note-text">Increase the spacing above the summary card to 24px.</span>
+          <span class="note-meta">on Card / Summary</span>
+        </div>
+        <button class="btn btn-secondary" type="button">Post</button>
+      </li>
+      <li class="note" data-target="Header">
+        <div class="note-body">
+          <span class="note-text">Keep the header logo size as it is.</span>
+          <span class="note-meta">on Header</span>
+        </div>
+        <button class="btn btn-secondary" type="button">Post</button>
+      </li>
+      <!-- Variant: note without a locked target (excluded from Post all)
+      <li class="note" data-target="">
+        <div class="note-body">
+          <span class="note-text">Make this price a bit heavier so it reads first?</span>
+          <span class="note-meta unclear">Layer unclear</span>
+        </div>
+        <button class="btn btn-secondary" type="button">Pick layer</button>
+      </li>
+      -->
+    </ul>
+  </main>
+
+  <footer class="footer">
+    <span class="sr-only" role="status">Listening</span>
+    <!-- assets/pomelo-waveform.svg · status symbol, not amplitude -->
+    <svg class="pixel-icon wave" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M2 14h2v4H2z M6 11h2v10H6z M24 11h2v10h-2z M28 14h2v4h-2z"/>
+      <rect class="live" x="10" y="8"  width="2" height="16" fill="var(--pomelo-lime)"/>
+      <rect class="live" x="15" y="2"  width="2" height="28" fill="var(--pomelo-lime)"/>
+      <rect class="live" x="20" y="8"  width="2" height="16" fill="var(--pomelo-lime)"/>
+    </svg>
+    <button class="icon-btn outlined" type="button" aria-label="Stop listening">
+      <svg class="pixel-icon" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" fill="currentColor"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <button class="btn btn-primary" type="button">Post all (3)</button>
+  </footer>
+
+</div>
+
+</body>
+</html>
